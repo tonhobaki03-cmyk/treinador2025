@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Jogo - Treinador de Futebol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin: 0 0 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        select {
+            width: calc(100% - 20px);
+            padding: 12px 10px;
+            margin-bottom: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .error-message {
+            color: #dc3545;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            text-align: left;
+            display: none;
+        }
+
+        #loadSavedGameButton {
+            background-color: #3498db;
+        }
+
+        #loadSavedGameButton:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚽️ Treinador 2025 📈</h1>
+
+        <div class="input-group" id="coachNameGroup">
+            <label for="coachName">Nome do Treinador:</label>
+            <input type="text" id="coachName" placeholder="">
+            <p id="nameError" class="error-message">Por favor, insira o nome do treinador.</p>
+        </div>
+
+        <div class="input-group" id="teamSelectGroup">
+            <label for="teamSelect">Brasileirão Betano 2025 </label>
+            <select id="teamSelect">
+                <option value="">-- Selecione seu time: --</option>
+                <option value="Mirassol">Mirassol</option>
+                <option value="Atlético-MG">Atlético-MG</option>
+                <option value="Bahia">Bahia</option>
+                <option value="Botafogo">Botafogo</option>
+                <option value="Ceará">Ceará</option>
+                <option value="Corinthians">Corinthians</option>
+                <option value="Cruzeiro">Cruzeiro</option>
+                <option value="Sport">Sport</option>
+                <option value="Flamengo">Flamengo</option>
+                <option value="Fluminense">Fluminense</option>
+                <option value="Fortaleza">Fortaleza</option>
+                <option value="Grêmio">Grêmio</option>
+                <option value="Internacional">Internacional</option>
+                <option value="Juventude">Juventude</option>
+                <option value="Palmeiras">Palmeiras</option>
+                <option value="Bragantino">Bragantino</option>
+                <option value="São Paulo">São Paulo</option>
+                <option value="Vasco">Vasco</option>
+                <option value="Vitória">Vitória</option>
+                <option value="Santos">Santos</option>
+            </select>
+            <p id="teamError" class="error-message">Por favor, selecione um time.</p>
+        </div>
+        
+        <button id="loadSavedGameButton" style="display: none;">Continuar Jogo Salvo</button>
+        <button id="startGameButton">Seja Treinador</button>
+    </div>
+
+    <script src="salvar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startGameButton = document.getElementById('startGameButton');
+            const loadSavedGameButton = document.getElementById('loadSavedGameButton');
+            const coachNameInput = document.getElementById('coachName');
+            const teamSelectInput = document.getElementById('teamSelect');
+            const coachNameGroup = document.getElementById('coachNameGroup');
+            const teamSelectGroup = document.getElementById('teamSelectGroup');
+
+            function updateUI() {
+                if (verificarJogoSalvo()) {
+                    loadSavedGameButton.style.display = 'block';
+                    startGameButton.textContent = 'Começar Novo Jogo';
+                    coachNameGroup.style.display = 'none';
+                    teamSelectGroup.style.display = 'none';
+                } else {
+                    loadSavedGameButton.style.display = 'none';
+                    startGameButton.textContent = 'Seja Treinador';
+                    coachNameGroup.style.display = 'block';
+                    teamSelectGroup.style.display = 'block';
+                }
+            }
+            
+            updateUI();
+
+            startGameButton.addEventListener('click', function() {
+                if (startGameButton.textContent === 'Seja Treinador') {
+                    const coachName = coachNameInput.value.trim();
+                    const selectedTeam = teamSelectInput.value;
+                    let hasError = false;
+
+                    if (coachName === '') {
+                        document.getElementById('nameError').style.display = 'block';
+                        hasError = true;
+                    } else {
+                        document.getElementById('nameError').style.display = 'none';
+                    }
+    
+                    if (selectedTeam === '') {
+                        document.getElementById('teamError').style.display = 'block';
+                        hasError = true;
+                    } else {
+                        document.getElementById('teamError').style.display = 'none';
+                    }
+
+                    if (!hasError) {
+                        const financasIniciais = inicializarFinancas();
+                        localStorage.setItem('financas', JSON.stringify(financasIniciais));
+                        
+                        localStorage.setItem('coachName', coachName);
+                        localStorage.setItem('selectedTeam', selectedTeam);
+                        localStorage.setItem('currentDate', new Date('2025-01-01T12:00:00').toISOString());
+                        localStorage.setItem('currentRound', '0');
+                        window.location.href = 'game.html';
+                    }
+                } else {
+                    limparJogoSalvo();
+                    updateUI();
+                }
+            });
+
+            loadSavedGameButton.addEventListener('click', function() {
+                carregarJogo();
+            });
+        });
+    </script>
+</body>
+</html>
+

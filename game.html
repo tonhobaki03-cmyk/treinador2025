@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinador 2025 - Jogo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .header-info {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-info div {
+            text-align: left;
+        }
+
+        .header-info p {
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .header-info span {
+            font-weight: normal;
+            color: #333;
+        }
+
+        .calendar {
+            text-align: center;
+            margin: 0;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .main-content {
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .main-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+
+        .action-button {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-button:hover {
+            background-color: #2980b9;
+        }
+
+        .main-action-button {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 30px;
+        }
+
+        .main-action-button:hover {
+            background-color: #218838;
+        }
+
+        .small-button {
+            background-color: #95a5a6;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: auto;
+            margin-top: 10px;
+        }
+
+        .small-button:hover {
+            background-color: #7f8c8d;
+        }
+
+        .match-info {
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 5px;
+        }
+
+        .match-info h3 {
+            margin: 0 0 10px;
+            color: #0c5460;
+        }
+
+        .match-info p {
+            margin: 5px 0;
+            font-size: 1em;
+        }
+
+        .save-game-button {
+            background-color: #f39c12;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        .save-game-button:hover {
+            background-color: #e67e22;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .header-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .header-info div, .calendar {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚽️ Treinador 2025 📈</h1>
+        
+        <div class="header-info">
+            <div>
+                <p>Treinador: <span id="coachNameDisplay"></span></p>
+                <p>Time: <span id="teamDisplay"></span></p>
+            </div>
+            <p class="calendar">Data: <span id="dateDisplay"></span></p>
+        </div>
+
+        <div class="main-content">
+            <div class="buttons-grid">
+                <button class="action-button" onclick="window.location.href='elenco.html'">Elenco</button>
+                <button class="action-button" onclick="window.location.href='competicoes.html'">Competições</button>
+                <button class="action-button" onclick="window.location.href='transferencias.html'">Transferências</button>
+                <button class="action-button" onclick="window.location.href='financas.html'">Finanças</button>
+                <button class="action-button" onclick="window.location.href='trofeus.html'">Troféus</button>
+            </div>
+        </div>
+        
+        <div id="matchInfo" class="match-info" style="display:none;">
+            <h3>Próxima Partida</h3>
+            <p><strong>Adversário:</strong> <span id="opponentDisplay"></span></p>
+            <p><strong>Competição:</strong> <span id="competitionDisplay">Brasileirão</span></p>
+        </div>
+        
+        <button class="main-action-button" id="mainActionButton">Pular Dia</button>
+        <button class="save-game-button" id="saveGameButton">Salvar Jogo</button>
+        <button class="small-button" onclick="window.location.href='index.html'">Voltar</button>
+    </div>
+
+    <script src="salvar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const coachName = localStorage.getItem('coachName');
+            const selectedTeam = localStorage.getItem('selectedTeam');
+            const dateDisplay = document.getElementById('dateDisplay');
+            const mainActionButton = document.getElementById('mainActionButton');
+            const saveGameButton = document.getElementById('saveGameButton');
+            const matchInfo = document.getElementById('matchInfo');
+            const opponentDisplay = document.getElementById('opponentDisplay');
+            
+            if (!localStorage.getItem('financas')) {
+                const financasIniciais = inicializarFinancas();
+                localStorage.setItem('financas', JSON.stringify(financasIniciais));
+            }
+            
+            if (coachName && selectedTeam) {
+                document.getElementById('coachNameDisplay').textContent = coachName;
+                document.getElementById('teamDisplay').textContent = selectedTeam;
+            } else {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            let currentDate = localStorage.getItem('currentDate') ? new Date(localStorage.getItem('currentDate')) : new Date('2025-01-01T12:00:00');
+            let currentRound = parseInt(localStorage.getItem('currentRound')) || 0;
+            
+            // Gerar a primeira partida se não existir
+            if (!localStorage.getItem('currentRoundOpponent')) {
+                const allTeams = ['Mirassol', 'Atlético-MG', 'Bahia', 'Botafogo', 'Ceará', 'Corinthians', 'Cruzeiro', 'Sport', 'Flamengo', 'Fluminense', 'Fortaleza', 'Grêmio', 'Internacional', 'Juventude', 'Palmeiras', 'Bragantino', 'São Paulo', 'Vasco', 'Vitória', 'Santos'].filter(team => team !== selectedTeam);
+                const firstOpponent = allTeams[Math.floor(Math.random() * allTeams.length)];
+                const firstIsHomeMatch = Math.random() < 0.5;
+                localStorage.setItem('currentRoundOpponent', firstOpponent);
+                localStorage.setItem('currentRoundIsHomeMatch', firstIsHomeMatch);
+            }
+
+            function formatDate(date) {
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            function isFirstDayOfMonth(date) {
+                return date.getDate() === 1;
+            }
+            
+            function updateDisplay() {
+                dateDisplay.textContent = formatDate(currentDate);
+
+                if (currentRound >= 38) { // Exemplo: 38 rodadas na temporada
+                    mainActionButton.textContent = 'Fim da Temporada';
+                    mainActionButton.disabled = true;
+                    adicionarPremioBrasileirao(Math.floor(Math.random() * 20) + 1);
+                    return;
+                }
+                
+                // Agora o adversário e o local são lidos diretamente do localStorage
+                const opponent = localStorage.getItem('currentRoundOpponent');
+                const isHomeMatch = localStorage.getItem('currentRoundIsHomeMatch') === 'true';
+
+                // Usar uma data fixa para jogos (ex: a cada 7 dias a partir de 15/02)
+                const gameStart = new Date('2025-02-15T12:00:00');
+                const daysUntilNextMatch = 7 * currentRound;
+                const matchDate = new Date(gameStart.setDate(gameStart.getDate() + daysUntilNextMatch));
+                
+                const todayIsMatchDay = currentDate.toDateString() === matchDate.toDateString();
+                
+                if (todayIsMatchDay) {
+                    mainActionButton.textContent = 'Partida';
+                    mainActionButton.onclick = () => {
+                        localStorage.setItem('currentDate', currentDate.toISOString());
+                        window.location.href = 'taticas.html';
+                    };
+                    opponentDisplay.textContent = opponent;
+                    matchInfo.style.display = 'block';
+                } else {
+                    mainActionButton.textContent = 'Pular Dia';
+                    mainActionButton.onclick = () => {
+                        if (isFirstDayOfMonth(currentDate)) {
+                            if (currentDate.getMonth() !== 0) {
+                                adicionarPatrocinioMensal();
+                            }
+                        }
+                        currentDate.setDate(currentDate.getDate() + 1);
+                        localStorage.setItem('currentDate', currentDate.toISOString());
+                        updateDisplay();
+                    };
+                    matchInfo.style.display = 'none';
+                }
+            }
+
+            saveGameButton.addEventListener('click', function() {
+                salvarJogo();
+            });
+            
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>
+
