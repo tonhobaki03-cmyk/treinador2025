@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troféus - Treinador 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+
+        .trophies-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 200px; /* Garante que o contêiner tenha altura mínima */
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .trophy-item {
+            width: 150px;
+            text-align: center;
+        }
+
+        .trophy-image {
+            width: 100px;
+            height: 100px;
+            background-color: #ccc; /* Placeholder, substitua por imagens reais */
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: #555;
+            border: 2px solid #aaa;
+        }
+        
+        .trophy-name {
+            font-weight: bold;
+            color: #e67e22;
+        }
+        
+        .no-trophies-message {
+            font-size: 1.2em;
+            color: #7f8c8d;
+        }
+
+        .return-button {
+            background-color: #95a5a6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .return-button:hover {
+            background-color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Troféus</h1>
+        <div id="trophiesList" class="trophies-list">
+            </div>
+
+        <button class="return-button" onclick="window.location.href='game.html'">Voltar</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectedTeam = localStorage.getItem('selectedTeam');
+            const trophiesListContainer = document.getElementById('trophiesList');
+
+            if (!selectedTeam) {
+                // Redireciona se não houver time selecionado
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Recupera os troféus do time atual
+            const trophies = JSON.parse(localStorage.getItem(`trofeus_${selectedTeam}`)) || [];
+
+            if (trophies.length === 0) {
+                trophiesListContainer.innerHTML = '<p class="no-trophies-message">Seu time ainda não conquistou nenhum troféu.</p>';
+            } else {
+                trophiesListContainer.style.flexDirection = 'row'; // Muda a direção para exibir lado a lado
+                trophies.forEach(trophy => {
+                    const trophyItem = document.createElement('div');
+                    trophyItem.classList.add('trophy-item');
+                    
+                    const trophyImage = document.createElement('div');
+                    trophyImage.classList.add('trophy-image');
+                    trophyImage.textContent = '🏆'; // Ícone padrão
+                    
+                    const trophyName = document.createElement('p');
+                    trophyName.classList.add('trophy-name');
+                    trophyName.textContent = trophy.name;
+                    
+                    const trophyYear = document.createElement('p');
+                    trophyYear.classList.add('trophy-year');
+                    trophyYear.textContent = trophy.year;
+                    
+                    trophyItem.appendChild(trophyImage);
+                    trophyItem.appendChild(trophyName);
+                    trophyItem.appendChild(trophyYear);
+                    
+                    trophiesListContainer.appendChild(trophyItem);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competições - Treinador 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 900px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        
+        /* Contêiner de botões de competição */
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .competition-button {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            white-space: nowrap; /* Impede quebras de linha nos botões */
+        }
+
+        .competition-button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Contêineres de tabelas de competição */
+        .competitions-container {
+            width: 100%;
+            text-align: left;
+            display: none; /* Inicia escondido */
+        }
+
+        .competitions-container h2 {
+            color: #28a745;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 5px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+        }
+
+        thead th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        tbody td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        /* Cores das faixas de classificação */
+        .libertadores-dark {
+            background-color: #006400; /* Verde escuro */
+            color: white;
+        }
+
+        .libertadores-light {
+            background-color: #90EE90; /* Verde claro */
+        }
+        
+        .sulamericana {
+            background-color: #1E90FF; /* Azul escuro */
+            color: white;
+        }
+
+        .rebaixamento {
+            background-color: #DC143C; /* Vermelho */
+            color: white;
+        }
+
+        /* Destacar o time do usuário */
+        .user-team {
+            background-color: #d1ecf1;
+            font-weight: bold;
+        }
+
+        /* Legenda */
+        .legend {
+            width: 100%;
+            margin-top: 20px;
+            text-align: left;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .legend h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .color-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+        }
+        
+        .return-button {
+            background-color: #95a5a6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .return-button:hover {
+            background-color: #7f8c8d;
+        }
+
+        .artilharia-section {
+            width: 100%;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .artilharia-section h3 {
+            color: #e67e22;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Competições</h1>
+        
+        <div class="buttons-container">
+            <button id="showEstaduaisBtn" class="competition-button">Estaduais</button>
+            <button id="showBrasileiraoBtn" class="competition-button">Brasileirão Betano 2025</button>
+            <button id="showCopaBrasilBtn" class="competition-button">Copa do Brasil</button>
+            <button id="showSulAmericanaBtn" class="competition-button">Sul-Americana</button>
+            <button id="showLibertadoresBtn" class="competition-button">Libertadores</button>
+            <button id="showSuperMundialBtn" class="competition-button">Super Mundial</button>
+            <button id="showIntercontinentalBtn" class="competition-button">Intercontinental</button>
+        </div>
+
+        <div id="brasileiraoContainer" class="competitions-container">
+            <h2>Brasileirão Betano 2025</h2>
+            <table id="leagueTable">
+                <thead>
+                    <tr>
+                        <th>Pos.</th>
+                        <th>Time</th>
+                        <th>P</th>
+                        <th>J</th>
+                        <th>V</th>
+                        <th>E</th>
+                        <th>D</th>
+                        <th>GP</th>
+                        <th>GC</th>
+                        <th>SG</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="legend">
+                <h3>Legenda</h3>
+                <div class="legend-item">
+                    <div class="color-box" style="background-color: #006400;"></div>
+                    <span>Fase de Grupos da Libertadores</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box" style="background-color: #90EE90;"></div>
+                    <span>Fase de Pré-Libertadores</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box" style="background-color: #1E90FF;"></div>
+                    <span>Fase de Sul-Americana</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box" style="background-color: #DC143C;"></div>
+                    <span>Zona de Rebaixamento</span>
+                </div>
+            </div>
+
+            <div class="artilharia-section">
+                <h3>Artilharia</h3>
+                <table id="scorersTable">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Jogador</th>
+                            <th>Time</th>
+                            <th>Gols</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="estaduaisContainer" class="competitions-container">
+            <h2>Estaduais</h2>
+            <p>A tabela do Campeonato Estadual será exibida aqui.</p>
+        </div>
+        <div id="copaBrasilContainer" class="competitions-container">
+            <h2>Copa do Brasil</h2>
+            <p>O chaveamento da Copa do Brasil será exibido aqui.</p>
+        </div>
+        <div id="sulAmericanaContainer" class="competitions-container">
+            <h2>Sul-Americana</h2>
+            <p>A tabela da Sul-Americana será exibida aqui.</p>
+        </div>
+        <div id="libertadoresContainer" class="competitions-container">
+            <h2>Libertadores</h2>
+            <p>A tabela da Libertadores será exibida aqui.</p>
+        </div>
+        <div id="superMundialContainer" class="competitions-container">
+            <h2>Super Mundial</h2>
+            <p>O chaveamento do Super Mundial será exibido aqui.</p>
+        </div>
+        <div id="intercontinentalContainer" class="competitions-container">
+            <h2>Intercontinental</h2>
+            <p>A tabela do Intercontinental será exibida aqui.</p>
+        </div>
+
+        <button class="return-button" onclick="window.location.href='game.html'">Voltar</button>
+    </div>
+
+    <script>
+        const squadsData = {
+            'Mirassol': { over: 82, players: [
+                { nome: 'Alex Muralha', posicao: 'Goleiro', idade: 35, valor: 'R$ 900 mil', over: 82 },
+                { nome: 'Walter', posicao: 'Goleiro', idade: 37, valor: 'R$ 1 milhão', over: 85 },
+                { nome: 'Luiz Otávio', posicao: 'Zagueiro', idade: 32, valor: 'R$ 3,8 milhões', over: 84 },
+                { nome: 'Jemmes', posicao: 'Zagueiro', idade: 25, valor: 'R$ 2,2 milhões', over: 80 },
+                { nome: 'Reinaldo', posicao: 'Lateral Esquerdo', idade: 35, valor: 'R$ 2,2 milhões', over: 86 },
+                { nome: 'Felipe Jonatan', posicao: 'Lateral Esquerdo', idade: 27, valor: 'R$ 12 milhões', over: 88 },
+                { nome: 'Daniel Borges', posicao: 'Lateral Direito', idade: 32, valor: 'R$ 1,9 milhão', over: 83 },
+                { nome: 'Yago Felipe', posicao: 'Volante', idade: 30, valor: 'R$ 11 milhões', over: 87 },
+                { nome: 'Roni', posicao: 'Volante', idade: 26, valor: 'R$ 6,5 milhões', over: 81 },
+                { nome: 'Neto Moura', posicao: 'Meia', idade: 29, valor: 'R$ 4,9 milhões', over: 84 },
+                { nome: 'Danielzinho', posicao: 'Meia', idade: 30, valor: 'R$ 4,9 milhões', over: 83 },
+                { nome: 'Alesson', posicao: 'Atacante', idade: 26, valor: 'R$ 3,8 milhões', over: 85 },
+                { nome: 'Negueba', posicao: 'Atacante', idade: 25, valor: 'R$ 4,9 milhões', over: 82 },
+                { nome: 'Edson Carioca', posicao: 'Atacante', idade: 28, valor: 'R$ 4,3 milhões', over: 81 }
+            ]},
+            'Atlético-MG': { over: 88, players: [
+                { nome: 'Everson', posicao: 'Goleiro', idade: 35, valor: 'R$ 16 milhões', over: 88 },
+                { nome: 'Guilherme Arana', posicao: 'Lateral Esquerdo', idade: 28, valor: 'R$ 60 milhões', over: 90 },
+                { nome: 'Jemerson', posicao: 'Zagueiro', idade: 32, valor: 'R$ 11 milhões', over: 86 },
+                { nome: 'Bruno Fuchs', posicao: 'Zagueiro', idade: 26, valor: 'R$ 33 milhões', over: 87 },
+                { nome: 'Gustavo Scarpa', posicao: 'Meia', idade: 31, valor: 'R$ 38 milhões', over: 89 },
+                { nome: 'Paulinho', posicao: 'Atacante', idade: 25, valor: 'R$ 80 milhões', over: 91 },
+                { nome: 'Hulk', posicao: 'Atacante', idade: 39, valor: 'R$ 16 milhões', over: 92 },
+                { nome: 'Igor Gomes', posicao: 'Meia', idade: 26, valor: 'R$ 22 milhões', over: 85 },
+                { nome: 'Alan Kardec', posicao: 'Atacante', idade: 36, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Matías Zaracho', posicao: 'Meia', idade: 27, valor: 'R$ 44 milhões', over: 88 },
+                { nome: 'Rubens', posicao: 'Lateral Esquerdo', idade: 23, valor: 'R$ 20 milhões', over: 84 },
+                { nome: 'Otávio', posicao: 'Volante', idade: 31, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Alan Franco', posicao: 'Volante', idade: 27, valor: 'R$ 22 milhões', over: 85 },
+                { nome: 'Pedrinho', posicao: 'Meia', idade: 27, valor: 'R$ 11 milhões', over: 83 }
+            ]},
+            'Bahia': { over: 85, players: [
+                { nome: 'Marcos Felipe', posicao: 'Goleiro', idade: 29, valor: 'R$ 16 milhões', over: 84 },
+                { nome: 'Gabriel Xavier', posicao: 'Zagueiro', idade: 24, valor: 'R$ 11 milhões', over: 81 },
+                { nome: 'Cuesta', posicao: 'Zagueiro', idade: 36, valor: 'R$ 5,5 milhões', over: 83 },
+                { nome: 'Santiago Arias', posicao: 'Lateral Direito', idade: 33, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Cauly', posicao: 'Meia', idade: 29, valor: 'R$ 33 milhões', over: 88 },
+                { nome: 'Everton Ribeiro', posicao: 'Meia', idade: 36, valor: 'R$ 8,8 milhões', over: 87 },
+                { nome: 'Ademir', posicao: 'Atacante', idade: 30, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Jean Lucas', posicao: 'Volante', idade: 27, valor: 'R$ 25 milhões', over: 86 },
+                { nome: 'Thaciano', posicao: 'Meia', idade: 30, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Carlos De Pena', posicao: 'Meia', idade: 33, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Everaldo', posicao: 'Atacante', idade: 34, valor: 'R$ 5,5 milhões', over: 80 },
+                { nome: 'Biel', posicao: 'Atacante', idade: 24, valor: 'R$ 14 milhões', over: 82 },
+                { nome: 'Kanu', posicao: 'Zagueiro', idade: 28, valor: 'R$ 8,2 milhões', over: 83 },
+                { nome: 'Juba', posicao: 'Lateral Esquerdo', idade: 26, valor: 'R$ 8,2 milhões', over: 81 }
+            ]},
+            'Botafogo': { over: 86, players: [
+                { nome: 'John', posicao: 'Goleiro', idade: 29, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Lucas Halter', posicao: 'Zagueiro', idade: 29, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Tiquinho Soares', posicao: 'Atacante', idade: 34, valor: 'R$ 16 milhões', over: 88 },
+                { nome: 'Júnior Santos', posicao: 'Atacante', idade: 30, valor: 'R$ 16 milhões', over: 87 },
+                { nome: 'Luiz Henrique', posicao: 'Atacante', idade: 24, valor: 'R$ 66 milhões', over: 89 },
+                { nome: 'Savarino', posicao: 'Atacante', idade: 28, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Danilo Barbosa', posicao: 'Volante', idade: 29, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Mateo Ponte', posicao: 'Lateral Direito', idade: 22, valor: 'R$ 16 milhões', over: 83 },
+                { nome: 'Gregore', posicao: 'Volante', idade: 31, valor: 'R$ 11 milhões', over: 82 },
+                { nome: 'Alexander Barboza', posicao: 'Zagueiro', idade: 30, valor: 'R$ 8,2 milhões', over: 81 },
+                { nome: 'Damián Suárez', posicao: 'Lateral Direito', idade: 37, valor: 'R$ 2,7 milhões', over: 80 },
+                { nome: 'Óscar Romero', posicao: 'Meia', idade: 33, valor: 'R$ 6,6 milhões', over: 82 },
+                { nome: 'Jeffinho', posicao: 'Atacante', idade: 25, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Lucas Perri', posicao: 'Goleiro', idade: 27, valor: 'R$ 19 milhões', over: 87 }
+            ]},
+            'Ceará': { over: 80, players: [
+                { nome: 'Richard', posicao: 'Goleiro', idade: 34, valor: 'R$ 4,9 milhões', over: 81 },
+                { nome: 'Matheus Bahia', posicao: 'Lateral Esquerdo', idade: 26, valor: 'R$ 7,1 milhões', over: 80 },
+                { nome: 'David Ricardo', posicao: 'Zagueiro', idade: 22, valor: 'R$ 3,8 milhões', over: 78 },
+                { nome: 'Ramon Menezes', posicao: 'Zagueiro', idade: 32, valor: 'R$ 4,3 milhões', over: 79 },
+                { nome: 'Lourenço', posicao: 'Meia', idade: 27, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Facundo Castro', posicao: 'Atacante', idade: 30, valor: 'R$ 3,3 milhões', over: 81 },
+                { nome: 'Saulo Mineiro', posicao: 'Atacante', idade: 28, valor: 'R$ 2,2 milhões', over: 79 },
+                { nome: 'Rafael Varela', posicao: 'Meia', idade: 25, valor: 'R$ 2,7 milhões', over: 77 },
+                { nome: 'Aylon', posicao: 'Atacante', idade: 33, valor: 'R$ 3,3 milhões', over: 80 },
+                { nome: 'Janderson', posicao: 'Atacante', idade: 26, valor: 'R$ 3,8 milhões', over: 78 },
+                { nome: 'Richardson', posicao: 'Volante', idade: 33, valor: 'R$ 3,3 milhões', over: 80 },
+                { nome: 'Jorge Recalde', posicao: 'Meia', idade: 33, valor: 'R$ 2,2 milhões', over: 81 },
+                { nome: 'De Lucca', posicao: 'Volante', idade: 25, valor: 'R$ 1,6 milhão', over: 77 },
+                { nome: 'Facundo Barceló', posicao: 'Atacante', idade: 31, valor: 'R$ 2,2 milhões', over: 80 }
+            ]},
+            'Corinthians': { over: 86, players: [
+                { nome: 'Cássio', posicao: 'Goleiro', idade: 38, valor: 'R$ 2,7 milhões', over: 88 },
+                { nome: 'Fagner', posicao: 'Lateral Direito', idade: 36, valor: 'R$ 2,7 milhões', over: 87 },
+                { nome: 'Félix Torres', posicao: 'Zagueiro', idade: 28, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Cacá', posicao: 'Zagueiro', idade: 32, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Breno Bidon', posicao: 'Meia', idade: 20, valor: 'R$ 22 milhões', over: 83 },
+                { nome: 'Rodrigo Garro', posicao: 'Meia', idade: 27, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Romero', posicao: 'Atacante', idade: 33, valor: 'R$ 4,4 milhões', over: 83 },
+                { nome: 'Yuri Alberto', posicao: 'Atacante', idade: 24, valor: 'R$ 55 milhões', over: 89 },
+                { nome: 'Wesley', posicao: 'Atacante', idade: 20, valor: 'R$ 55 milhões', over: 88 },
+                { nome: 'Gustavo Henrique', posicao: 'Zagueiro', idade: 32, valor: 'R$ 6,6 milhões', over: 82 },
+                { nome: 'Raniele', posicao: 'Volante', idade: 29, valor: 'R$ 16 milhões', over: 84 },
+                { nome: 'Hugo', posicao: 'Lateral Esquerdo', idade: 28, valor: 'R$ 5,5 milhões', over: 81 },
+                { nome: 'Pedro Raul', posicao: 'Atacante', idade: 28, valor: 'R$ 22 milhões', over: 85 },
+                { nome: 'Igor Coronado', posicao: 'Meia', idade: 32, valor: 'R$ 11 milhões', over: 84 }
+            ]},
+            'Cruzeiro': { over: 87, players: [
+                { nome: 'Gabriel Grando', posicao: 'Goleiro', idade: 25, valor: 'R$ 11 milhões', over: 82 },
+                { nome: 'Zé Ivaldo', posicao: 'Zagueiro', idade: 27, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'João Marcelo', posicao: 'Zagueiro', idade: 24, valor: 'R$ 16 milhões', over: 83 },
+                { nome: 'William', posicao: 'Lateral Direito', idade: 30, valor: 'R$ 11 milhões', over: 86 },
+                { nome: 'Matheus Pereira', posicao: 'Meia', idade: 29, valor: 'R$ 66 milhões', over: 90 },
+                { nome: 'Lucas Silva', posicao: 'Volante', idade: 32, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Romero', posicao: 'Meia', idade: 34, valor: 'R$ 4,4 milhões', over: 82 },
+                { nome: 'Arthur Gomes', posicao: 'Atacante', idade: 27, valor: 'R$ 22 milhões', over: 86 },
+                { nome: 'Rafa Silva', posicao: 'Atacante', idade: 32, valor: 'R$ 2,7 milhões', over: 81 },
+                { nome: 'Kaio Jorge', posicao: 'Atacante', idade: 23, valor: 'R$ 22 milhões', over: 85 },
+                { nome: 'Cifuentes', posicao: 'Volante', idade: 26, valor: 'R$ 19 milhões', over: 83 },
+                { nome: 'Gabriel Verón', posicao: 'Atacante', idade: 22, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Dinenno', posicao: 'Atacante', idade: 31, valor: 'R$ 11 milhões', over: 83 },
+                { nome: 'Barreal', posicao: 'Atacante', idade: 24, valor: 'R$ 22 milhões', over: 85 }
+            ]},
+            'Sport': { over: 80, players: [
+                { nome: 'Caíque França', posicao: 'Goleiro', idade: 29, valor: 'R$ 2,7 milhões', over: 80 },
+                { nome: 'Rafael Thyere', posicao: 'Zagueiro', idade: 32, valor: 'R$ 4,4 milhões', over: 81 },
+                { nome: 'Felipinho', posicao: 'Zagueiro', idade: 24, valor: 'R$ 3,8 milhões', over: 78 },
+                { nome: 'Rosales', posicao: 'Lateral Direito', idade: 36, valor: 'R$ 550 mil', over: 77 },
+                { nome: 'Lucas Lima', posicao: 'Meia', idade: 35, valor: 'R$ 1,1 milhão', over: 80 },
+                { nome: 'Alan Ruiz', posicao: 'Meia', idade: 31, valor: 'R$ 3,3 milhões', over: 82 },
+                { nome: 'Chrystian Barletta', posicao: 'Atacante', idade: 23, valor: 'R$ 1,6 milhão', over: 79 },
+                { nome: 'Gustavo Coutinho', posicao: 'Atacante', idade: 26, valor: 'R$ 4,4 milhões', over: 83 },
+                { nome: 'Zé Roberto', posicao: 'Atacante', idade: 32, valor: 'R$ 1,6 milhão', over: 78 },
+                { nome: 'Roberto Rosales', posicao: 'Lateral Direito', idade: 36, valor: 'R$ 550 mil', over: 77 },
+                { nome: 'Pedro Vilhena', posicao: 'Meia', idade: 22, valor: 'R$ 1,1 milhão', over: 77 },
+                { nome: 'Zé Roberto', posicao: 'Atacante', idade: 32, valor: 'R$ 1,6 milhão', over: 78 },
+                { nome: 'Christian', posicao: 'Meia', idade: 23, valor: 'R$ 1,1 milhão', over: 77 },
+                { nome: 'Fabricio Daniel', posicao: 'Atacante', idade: 28, valor: 'R$ 1,1 milhão', over: 78 }
+            ]},
+            'Flamengo': { over: 90, players: [
+                { nome: 'Rossi', posicao: 'Goleiro', idade: 30, valor: 'R$ 33 milhões', over: 88 },
+                { nome: 'Varela', posicao: 'Lateral Direito', idade: 31, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Léo Pereira', posicao: 'Zagueiro', idade: 29, valor: 'R$ 33 milhões', over: 89 },
+                { nome: 'Fabrício Bruno', posicao: 'Zagueiro', idade: 29, valor: 'R$ 22 milhões', over: 88 },
+                { nome: 'Gerson', posicao: 'Volante', idade: 28, valor: 'R$ 44 milhões', over: 90 },
+                { nome: 'De La Cruz', posicao: 'Meia', idade: 28, valor: 'R$ 82 milhões', over: 91 },
+                { nome: 'Arrascaeta', posicao: 'Meia', idade: 34, valor: 'R$ 82 milhões', over: 92 },
+                { nome: 'Pedro', posicao: 'Atacante', idade: 28, valor: 'R$ 93 milhões', over: 92 },
+                { nome: 'Bruno Henrique', posicao: 'Atacante', idade: 34, valor: 'R$ 16 milhões', over: 88 },
+                { nome: 'Cebolinha', posicao: 'Atacante', idade: 29, valor: 'R$ 38 milhões', over: 89 },
+                { nome: 'Luiz Araújo', posicao: 'Atacante', idade: 28, valor: 'R$ 38 milhões', over: 87 },
+                { nome: 'Allan', posicao: 'Volante', idade: 28, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Ayrton Lucas', posicao: 'Lateral Esquerdo', idade: 28, valor: 'R$ 33 milhões', over: 88 },
+                { nome: 'Léo Ortiz', posicao: 'Zagueiro', idade: 28, valor: 'R$ 27 milhões', over: 87 }
+            ]},
+            'Fluminense': { over: 88, players: [
+                { nome: 'Fábio', posicao: 'Goleiro', idade: 45, valor: 'R$ 1,6 milhão', over: 87 },
+                { nome: 'Samuel Xavier', posicao: 'Lateral Direito', idade: 35, valor: 'R$ 4,4 milhões', over: 84 },
+                { nome: 'Felipe Melo', posicao: 'Zagueiro', idade: 42, valor: 'R$ 1,6 milhão', over: 82 },
+                { nome: 'Manoel', posicao: 'Zagueiro', idade: 35, valor: 'R$ 5,5 milhões', over: 83 },
+                { nome: 'André', posicao: 'Volante', idade: 24, valor: 'R$ 126 milhões', over: 90 },
+                { nome: 'Ganso', posicao: 'Meia', idade: 35, valor: 'R$ 5,5 milhões', over: 86 },
+                { nome: 'Jhon Arias', posicao: 'Atacante', idade: 28, valor: 'R$ 66 milhões', over: 89 },
+                { nome: 'Cano', posicao: 'Atacante', idade: 37, valor: 'R$ 11 milhões', over: 88 },
+                { nome: 'Keno', posicao: 'Atacante', idade: 36, valor: 'R$ 5,5 milhões', over: 85 },
+                { nome: 'Marcelo', posicao: 'Lateral Esquerdo', idade: 37, valor: 'R$ 5,5 milhões', over: 87 },
+                { nome: 'Martinelli', posicao: 'Volante', idade: 24, valor: 'R$ 27 milhões', over: 85 },
+                { nome: 'Marquinhos', posicao: 'Atacante', idade: 22, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Douglas Costa', posicao: 'Atacante', idade: 34, valor: 'R$ 2,7 milhões', over: 83 },
+                { nome: 'Renato Augusto', posicao: 'Meia', idade: 37, valor: 'R$ 5,5 milhões', over: 84 }
+            ]},
+            'Fortaleza': { over: 86, players: [
+                { nome: 'João Ricardo', posicao: 'Goleiro', idade: 36, valor: 'R$ 2,2 milhões', over: 82 },
+                { nome: 'Brítez', posicao: 'Zagueiro', idade: 32, valor: 'R$ 5,5 milhões', over: 84 },
+                { nome: 'Tinga', posicao: 'Lateral Direito', idade: 31, valor: 'R$ 8,2 milhões', over: 85 },
+                { nome: 'Pochettino', posicao: 'Meia', idade: 30, valor: 'R$ 11 milhões', over: 86 },
+                { nome: 'Moisés', posicao: 'Atacante', idade: 28, valor: 'R$ 16 milhões', over: 87 },
+                { nome: 'Lucero', posicao: 'Atacante', idade: 33, valor: 'R$ 11 milhões', over: 86 },
+                { nome: 'Yago Pikachu', posicao: 'Meia', idade: 33, valor: 'R$ 6,6 milhões', over: 85 },
+                { nome: 'Hércules', posicao: 'Volante', idade: 24, valor: 'R$ 2,2 milhões', over: 80 },
+                { nome: 'Bruno Pacheco', posicao: 'Lateral Esquerdo', idade: 33, valor: 'R$ 5,5 milhões', over: 83 },
+                { nome: 'Felipe Jonatan', posicao: 'Lateral Esquerdo', idade: 27, valor: 'R$ 12 milhões', over: 88 },
+                { nome: 'Titi', posicao: 'Zagueiro', idade: 37, valor: 'R$ 1,1 milhão', over: 82 },
+                { nome: 'Pedro Augusto', posicao: 'Volante', idade: 28, valor: 'R$ 5,5 milhões', over: 81 },
+                { nome: 'Marinho', posicao: 'Atacante', idade: 35, valor: 'R$ 3,8 milhões', over: 84 },
+                { nome: 'Zé Welison', posicao: 'Volante', idade: 30, valor: 'R$ 6,6 milhões', over: 83 }
+            ]},
+            'Grêmio': { over: 87, players: [
+                { nome: 'Marchesín', posicao: 'Goleiro', idade: 37, valor: 'R$ 2,7 milhões', over: 86 },
+                { nome: 'Rodrigo Ely', posicao: 'Zagueiro', idade: 31, valor: 'R$ 5,5 milhões', over: 84 },
+                { nome: 'Kannemann', posicao: 'Zagueiro', idade: 34, valor: 'R$ 11 milhões', over: 88 },
+                { nome: 'Geromel', posicao: 'Zagueiro', idade: 40, valor: 'R$ 2,7 milhões', over: 87 },
+                { nome: 'Villasanti', posicao: 'Volante', idade: 28, valor: 'R$ 38 milhões', over: 88 },
+                { nome: 'Cristaldo', posicao: 'Meia', idade: 28, valor: 'R$ 19 milhões', over: 87 },
+                { nome: 'Pepê', posicao: 'Volante', idade: 27, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Soteldo', posicao: 'Atacante', idade: 28, valor: 'R$ 27 milhões', over: 89 },
+                { nome: 'Diego Costa', posicao: 'Atacante', idade: 36, valor: 'R$ 2,7 milhões', over: 86 },
+                { nome: 'Pavón', posicao: 'Atacante', idade: 29, valor: 'R$ 22 milhões', over: 87 },
+                { nome: 'João Pedro', posicao: 'Lateral Direito', idade: 28, valor: 'R$ 5,5 milhões', over: 83 },
+                { nome: 'Dodi', posicao: 'Volante', idade: 28, valor: 'R$ 6,6 milhões', over: 84 },
+                { nome: 'Edenílson', posicao: 'Volante', idade: 35, valor: 'R$ 4,4 milhões', over: 85 },
+                { nome: 'Everton Galdino', posicao: 'Atacante', idade: 28, valor: 'R$ 11 milhões', over: 84 }
+            ]},
+            'Internacional': { over: 88, players: [
+                { nome: 'Rochet', posicao: 'Goleiro', idade: 32, valor: 'R$ 16 milhões', over: 87 },
+                { nome: 'Vitão', posicao: 'Zagueiro', idade: 25, valor: 'R$ 33 milhões', over: 88 },
+                { nome: 'Gabriel Mercado', posicao: 'Zagueiro', idade: 38, valor: 'R$ 2,2 milhões', over: 83 },
+                { nome: 'Renê', posicao: 'Lateral Esquerdo', idade: 33, valor: 'R$ 4,9 milhões', over: 85 },
+                { nome: 'Mauricio', posicao: 'Meia', idade: 24, valor: 'R$ 49 milhões', over: 89 },
+                { nome: 'Alan Patrick', posicao: 'Meia', idade: 34, valor: 'R$ 11 milhões', over: 90 },
+                { nome: 'Wanderson', posicao: 'Atacante', idade: 31, valor: 'R$ 16 milhões', over: 87 },
+                { nome: 'Valencia', posicao: 'Atacante', idade: 35, valor: 'R$ 11 milhões', over: 88 },
+                { nome: 'Bruno Henrique', posicao: 'Volante', idade: 35, valor: 'R$ 4,9 milhões', over: 84 },
+                { nome: 'Bruno Gomes', posicao: 'Volante', idade: 24, valor: 'R$ 11 milhões', over: 82 },
+                { nome: 'Bustos', posicao: 'Lateral Direito', idade: 29, valor: 'R$ 22 milhões', over: 86 },
+                { nome: 'Borré', posicao: 'Atacante', idade: 29, valor: 'R$ 55 milhões', over: 90 },
+                { nome: 'Fernando', posicao: 'Volante', idade: 38, valor: 'R$ 1,6 milhão', over: 81 },
+                { nome: 'Thiago Maia', posicao: 'Volante', idade: 28, valor: 'R$ 22 milhões', over: 85 }
+            ]},
+            'Juventude': { over: 80, players: [
+                { nome: 'Gabriel Vasconcellos', posicao: 'Goleiro', idade: 32, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Danilo Boza', posicao: 'Zagueiro', idade: 29, valor: 'R$ 3,8 milhões', over: 80 },
+                { nome: 'Rodrigo Sam', posicao: 'Zagueiro', idade: 28, valor: 'R$ 2,2 milhões', over: 78 },
+                { nome: 'João Lucas', posicao: 'Lateral Esquerdo', idade: 27, valor: 'R$ 2,2 milhões', over: 79 },
+                { nome: 'Jadson', posicao: 'Volante', idade: 31, valor: 'R$ 2,7 milhões', over: 81 },
+                { nome: 'Mandaca', posicao: 'Volante', idade: 21, valor: 'R$ 3,8 milhões', over: 79 },
+                { nome: 'Nenê', posicao: 'Meia', idade: 44, valor: 'R$ 550 mil', over: 83 },
+                { nome: 'Marcelinho', posicao: 'Atacante', idade: 26, valor: 'R$ 3,3 milhões', over: 81 },
+                { nome: 'Lucas Barbosa', posicao: 'Atacante', idade: 24, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Erik Farias', posicao: 'Atacante', idade: 25, valor: 'R$ 3,8 milhões', over: 80 },
+                { nome: 'Kleiton', posicao: 'Meia', idade: 22, valor: 'R$ 3,3 milhões', over: 78 },
+                { nome: 'Gabriel Taliari', posicao: 'Atacante', idade: 28, valor: 'R$ 1,1 milhão', over: 77 },
+                { nome: 'João Pedro', posicao: 'Lateral Direito', idade: 22, valor: 'R$ 1,6 milhão', over: 77 },
+                { nome: 'Zé Marcos', posicao: 'Zagueiro', idade: 27, valor: 'R$ 1,1 milhão', over: 79 }
+            ]},
+            'Palmeiras': { over: 90, players: [
+                { nome: 'Weverton', posicao: 'Goleiro', idade: 37, valor: 'R$ 22 milhões', over: 89 },
+                { nome: 'Murilo', posicao: 'Zagueiro', idade: 28, valor: 'R$ 33 milhões', over: 88 },
+                { nome: 'Piquerez', posicao: 'Lateral Esquerdo', idade: 26, valor: 'R$ 38 milhões', over: 89 },
+                { nome: 'Richard Ríos', posicao: 'Volante', idade: 25, valor: 'R$ 22 milhões', over: 87 },
+                { nome: 'Zé Rafael', posicao: 'Volante', idade: 32, valor: 'R$ 27 milhões', over: 88 },
+                { nome: 'Raphael Veiga', posicao: 'Meia', idade: 30, valor: 'R$ 60 milhões', over: 91 },
+                { nome: 'Dudu', posicao: 'Atacante', idade: 33, valor: 'R$ 11 milhões', over: 88 },
+                { nome: 'Rony', posicao: 'Atacante', idade: 30, valor: 'R$ 27 milhões', over: 87 },
+                { nome: 'Endrick', posicao: 'Atacante', idade: 19, valor: 'R$ 275 milhões', over: 92 },
+                { nome: 'Flaco López', posicao: 'Atacante', idade: 24, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Estêvão', posicao: 'Atacante', idade: 18, valor: 'R$ 165 milhões', over: 90 },
+                { nome: 'Mayke', posicao: 'Lateral Direito', idade: 32, valor: 'R$ 16 milhões', over: 86 },
+                { nome: 'Gustavo Gómez', posicao: 'Zagueiro', idade: 32, valor: 'R$ 44 milhões', over: 91 },
+                { nome: 'Luan', posicao: 'Zagueiro', idade: 32, valor: 'R$ 27 milhões', over: 87 }
+            ]},
+            'Bragantino': { over: 87, players: [
+                { nome: 'Cleiton', posicao: 'Goleiro', idade: 28, valor: 'R$ 22 milhões', over: 85 },
+                { nome: 'Léo Ortiz', posicao: 'Zagueiro', idade: 28, valor: 'R$ 27 milhões', over: 87 },
+                { nome: 'Luan Cândido', posicao: 'Lateral Esquerdo', idade: 24, valor: 'R$ 38 milhões', over: 88 },
+                { nome: 'Juninho Capixaba', posicao: 'Lateral Esquerdo', idade: 27, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Matheus Fernandes', posicao: 'Volante', idade: 27, valor: 'R$ 16 milhões', over: 84 },
+                { nome: 'Eric Ramires', posicao: 'Meia', idade: 25, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Helinho', posicao: 'Atacante', idade: 25, valor: 'R$ 27 milhões', over: 87 },
+                { nome: 'Vitinho', posicao: 'Atacante', idade: 26, valor: 'R$ 38 milhões', over: 88 },
+                { nome: 'Eduardo Sasha', posicao: 'Atacante', idade: 33, valor: 'R$ 8,2 milhões', over: 86 },
+                { nome: 'Lucas Evangelista', posicao: 'Meia', idade: 30, valor: 'R$ 22 milhões', over: 86 },
+                { nome: 'Bruninho', posicao: 'Meia', idade: 22, valor: 'R$ 16 milhões', over: 83 },
+                { nome: 'Thiago Borbas', posicao: 'Atacante', idade: 22, valor: 'R$ 27 milhões', over: 87 },
+                { nome: 'Nathan Mendes', posicao: 'Lateral Direito', idade: 22, valor: 'R$ 14 milhões', over: 83 },
+                { nome: 'Henry Mosquera', posicao: 'Atacante', idade: 24, valor: 'R$ 11 milhões', over: 84 }
+            ]},
+            'São Paulo': { over: 87, players: [
+                { nome: 'Rafael', posicao: 'Goleiro', idade: 35, valor: 'R$ 11 milhões', over: 86 },
+                { nome: 'Arboleda', posicao: 'Zagueiro', idade: 34, valor: 'R$ 16 milhões', over: 88 },
+                { nome: 'Diego Costa', posicao: 'Zagueiro', idade: 25, valor: 'R$ 22 milhões', over: 87 },
+                { nome: 'Welington', posicao: 'Lateral Esquerdo', idade: 24, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Alisson', posicao: 'Volante', idade: 32, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Pablo Maia', posicao: 'Volante', idade: 23, valor: 'R$ 38 milhões', over: 89 },
+                { nome: 'Lucas Moura', posicao: 'Atacante', idade: 32, valor: 'R$ 22 milhões', over: 88 },
+                { nome: 'Calleri', posicao: 'Atacante', idade: 31, valor: 'R$ 33 milhões', over: 89 },
+                { nome: 'Luciano', posicao: 'Atacante', idade: 32, valor: 'R$ 22 milhões', over: 87 },
+                { nome: 'Nestor', posicao: 'Meia', idade: 25, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Ferreirinha', posicao: 'Atacante', idade: 27, valor: 'R$ 19 milhões', over: 85 },
+                { nome: 'Igor Vinícius', posicao: 'Lateral Direito', idade: 28, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Luiz Gustavo', posicao: 'Volante', idade: 38, valor: 'R$ 4,4 milhões', over: 83 },
+                { nome: 'Erick', posicao: 'Atacante', idade: 27, valor: 'R$ 11 milhões', over: 82 }
+            ]},
+            'Vasco': { over: 84, players: [
+                { nome: 'Léo Jardim', posicao: 'Goleiro', idade: 29, valor: 'R$ 16 milhões', over: 85 },
+                { nome: 'Gary Medel', posicao: 'Zagueiro', idade: 37, valor: 'R$ 5,5 milhões', over: 84 },
+                { nome: 'Léo', posicao: 'Zagueiro', idade: 29, valor: 'R$ 11 milhões', over: 83 },
+                { nome: 'Victor Luis', posicao: 'Lateral Esquerdo', idade: 32, valor: 'R$ 2,7 milhões', over: 81 },
+                { nome: 'Lucas Piton', posicao: 'Lateral Esquerdo', idade: 24, valor: 'R$ 27 milhões', over: 87 },
+                { nome: 'Praxedes', posicao: 'Meia', idade: 24, valor: 'R$ 11 milhões', over: 83 },
+                { nome: 'Payet', posicao: 'Meia', idade: 37, valor: 'R$ 8,8 milhões', over: 88 },
+                { nome: 'Vegetti', posicao: 'Atacante', idade: 36, valor: 'R$ 8,2 milhões', over: 86 },
+                { nome: 'David', posicao: 'Atacante', idade: 29, valor: 'R$ 8,2 milhões', over: 84 },
+                { nome: 'Adson', posicao: 'Meia', idade: 25, valor: 'R$ 11 milhões', over: 82 },
+                { nome: 'Galdames', posicao: 'Volante', idade: 27, valor: 'R$ 11 milhões', over: 83 },
+                { nome: 'Rossi', posicao: 'Atacante', idade: 32, valor: 'R$ 5,5 milhões', over: 80 },
+                { nome: 'Paulo Henrique', posicao: 'Lateral Direito', idade: 28, valor: 'R$ 8,2 milhões', over: 81 },
+                { nome: 'Hugo Moura', posicao: 'Volante', idade: 27, valor: 'R$ 11 milhões', over: 82 }
+            ]},
+            'Vitória': { over: 81, players: [
+                { nome: 'Lucas Arcanjo', posicao: 'Goleiro', idade: 26, valor: 'R$ 4,4 milhões', over: 80 },
+                { nome: 'Wagner Leonardo', posicao: 'Zagueiro', idade: 26, valor: 'R$ 5,5 milhões', over: 81 },
+                { nome: 'Zeca', posicao: 'Lateral Direito', idade: 30, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Patric Calmon', posicao: 'Lateral Esquerdo', idade: 32, valor: 'R$ 3,3 milhões', over: 78 },
+                { nome: 'Willian Oliveira', posicao: 'Volante', idade: 31, valor: 'R$ 3,3 milhões', over: 79 },
+                { nome: 'Luan Santos', posicao: 'Meia', idade: 26, valor: 'R$ 3,8 milhões', over: 80 },
+                { nome: 'Matheusinho', posicao: 'Meia', idade: 27, valor: 'R$ 5,5 milhões', over: 83 },
+                { nome: 'Osvaldo', posicao: 'Atacante', idade: 38, valor: 'R$ 550 mil', over: 78 },
+                { nome: 'Alerrandro', posicao: 'Atacante', idade: 25, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Jean Mota', posicao: 'Meia', idade: 31, valor: 'R$ 5,5 milhões', over: 81 },
+                { nome: 'Everaldo', posicao: 'Atacante', idade: 30, valor: 'R$ 3,8 milhões', over: 82 },
+                { nome: 'Caio Dantas', posicao: 'Atacante', idade: 32, valor: 'R$ 2,7 milhões', over: 80 },
+                { nome: 'Dudu', posicao: 'Volante', idade: 26, valor: 'R$ 2,7 milhões', over: 79 },
+                { nome: 'Rodrigo Andrade', posicao: 'Volante', idade: 28, valor: 'R$ 1,6 milhão', over: 77 }
+            ]},
+            'Santos': { over: 85, players: [
+                { nome: 'João Paulo', posicao: 'Goleiro', idade: 29, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Joaquim', posicao: 'Zagueiro', idade: 27, valor: 'R$ 27 milhões', over: 86 },
+                { nome: 'Gil', posicao: 'Zagueiro', idade: 38, valor: 'R$ 2,7 milhões', over: 83 },
+                { nome: 'Hayner', posicao: 'Lateral-Direito', idade: 29, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Dodô', posicao: 'Lateral-Esquerdo', idade: 33, valor: 'R$ 5,5 milhões', over: 81 },
+                { nome: 'João Schmidt', posicao: 'Volante', idade: 32, valor: 'R$ 8,2 milhões', over: 84 },
+                { nome: 'Giuliano', posicao: 'Meia', idade: 35, valor: 'R$ 5,5 milhões', over: 86 },
+                { nome: 'Cazares', posicao: 'Meia', idade: 33, valor: 'R$ 5,5 milhões', over: 83 },
+                { nome: 'Otero', posicao: 'Meia', idade: 30, valor: 'R$ 5,5 milhões', over: 82 },
+                { nome: 'Pedrinho', posicao: 'Atacante', idade: 26, valor: 'R$ 11 milhões', over: 84 },
+                { nome: 'Julio Furch', posicao: 'Atacante', idade: 34, valor: 'R$ 16 milhões', over: 87 },
+                { nome: 'Guilherme', posicao: 'Atacante', idade: 30, valor: 'R$ 11 milhões', over: 85 },
+                { nome: 'Alfredo Morelos', posicao: 'Atacante', idade: 28, valor: 'R$ 16 milhões', over: 86 },
+                { nome: 'Patati', posicao: 'Atacante', idade: 21, valor: 'R$ 8,2 milhões', over: 80 }
+            ]}
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const leagueTableBody = document.querySelector('#leagueTable tbody');
+            const scorersTableBody = document.querySelector('#scorersTable tbody');
+            const selectedTeam = localStorage.getItem('selectedTeam');
+            
+            if (!selectedTeam) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const teams = Object.keys(squadsData);
+
+            function getInitialTableData() {
+                return teams.map(team => ({
+                    name: team,
+                    points: 0,
+                    played: 0,
+                    wins: 0,
+                    draws: 0,
+                    losses: 0,
+                    goalsFor: 0,
+                    goalsAgainst: 0,
+                    goalDifference: 0
+                }));
+            }
+
+            let tableData = localStorage.getItem('leagueTableData') ? JSON.parse(localStorage.getItem('leagueTableData')) : getInitialTableData();
+
+            function renderLeagueTable(data) {
+                data.sort((a, b) => {
+                    if (b.points !== a.points) return b.points - a.points;
+                    if (b.wins !== a.wins) return b.wins - a.wins;
+                    return b.goalDifference - a.goalDifference;
+                });
+                
+                leagueTableBody.innerHTML = '';
+                data.forEach((team, index) => {
+                    const row = document.createElement('tr');
+                    
+                    const position = index + 1;
+                    if (position >= 1 && position <= 4) {
+                        row.classList.add('libertadores-dark');
+                    } else if (position >= 5 && position <= 6) {
+                        row.classList.add('libertadores-light');
+                    } else if (position >= 7 && position <= 12) {
+                        row.classList.add('sulamericana');
+                    } else if (position >= 17 && position <= 20) {
+                        row.classList.add('rebaixamento');
+                    }
+
+                    if (team.name === selectedTeam) {
+                        row.classList.add('user-team');
+                    }
+                    
+                    row.innerHTML = `
+                        <td>${position}</td>
+                        <td>${team.name}</td>
+                        <td>${team.points}</td>
+                        <td>${team.played}</td>
+                        <td>${team.wins}</td>
+                        <td>${team.draws}</td>
+                        <td>${team.losses}</td>
+                        <td>${team.goalsFor}</td>
+                        <td>${team.goalsAgainst}</td>
+                        <td>${team.goalDifference}</td>
+                    `;
+                    leagueTableBody.appendChild(row);
+                });
+            }
+
+            function renderScorersTable() {
+                const allPlayers = [];
+                teams.forEach(teamName => {
+                    const playerStats = JSON.parse(localStorage.getItem('playerStats_' + teamName)) || {};
+                    for (const playerName in playerStats) {
+                        if (playerStats[playerName].gols > 0) {
+                            allPlayers.push({
+                                name: playerName,
+                                team: teamName,
+                                goals: playerStats[playerName].gols
+                            });
+                        }
+                    }
+                });
+
+                allPlayers.sort((a, b) => b.goals - a.goals);
+                
+                // A MODIFICAÇÃO ESTÁ AQUI: Limitando a exibição aos 3 primeiros jogadores
+                const topScorers = allPlayers.slice(0, 3);
+                
+                scorersTableBody.innerHTML = '';
+                topScorers.forEach((player, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${player.name}</td>
+                        <td>${player.team}</td>
+                        <td>${player.goals}</td>
+                    `;
+                    scorersTableBody.appendChild(row);
+                });
+            }
+
+            function showCompetition(containerId) {
+                // Esconde todas as tabelas
+                document.querySelectorAll('.competitions-container').forEach(container => {
+                    container.style.display = 'none';
+                });
+                // Mostra a tabela específica
+                document.getElementById(containerId).style.display = 'block';
+            }
+
+            // Event listeners para os botões
+            document.getElementById('showBrasileiraoBtn').addEventListener('click', () => {
+                showCompetition('brasileiraoContainer');
+                renderLeagueTable(tableData);
+                renderScorersTable();
+            });
+            document.getElementById('showEstaduaisBtn').addEventListener('click', () => showCompetition('estaduaisContainer'));
+            document.getElementById('showCopaBrasilBtn').addEventListener('click', () => showCompetition('copaBrasilContainer'));
+            document.getElementById('showSulAmericanaBtn').addEventListener('click', () => showCompetition('sulAmericanaContainer'));
+            document.getElementById('showLibertadoresBtn').addEventListener('click', () => showCompetition('libertadoresContainer'));
+            document.getElementById('showSuperMundialBtn').addEventListener('click', () => showCompetition('superMundialContainer'));
+            document.getElementById('showIntercontinentalBtn').addEventListener('click', () => showCompetition('intercontinentalContainer'));
+
+            // Mostra a tabela do Brasileirão por padrão ao carregar a página
+            showCompetition('brasileiraoContainer');
+            renderLeagueTable(tableData);
+            renderScorersTable();
+        });
+    </script>
+</body>
+</html>
+

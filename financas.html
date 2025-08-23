@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças - Treinador 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .financas-section {
+            margin-bottom: 20px;
+        }
+        .financas-section h2 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+            color: #34495e;
+        }
+        .financas-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .financas-item strong {
+            color: #2c3e50;
+        }
+        .saldo-total {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Finanças do Time</h1>
+        
+        <div class="financas-section">
+            <h2>Receitas</h2>
+            <div class="financas-item">
+                <span>Patrocínio:</span>
+                <span id="patrocinioReceita">R$ 0</span>
+            </div>
+            <div class="financas-item">
+                <span>Ingressos:</span>
+                <span id="ingressosReceita">R$ 0</span>
+            </div>
+            <div class="financas-item">
+                <span>Prêmios:</span>
+                <span id="premiosReceita">R$ 0</span>
+            </div>
+            <div class="financas-item">
+                <span>Transferências:</span>
+                <span id="transferenciasReceita">R$ 0</span>
+            </div>
+        </div>
+        
+        <div class="financas-section">
+            <h2>Despesas</h2>
+            <div class="financas-item">
+                <span>Salários:</span>
+                <span id="salariosDespesa">R$ 0</span>
+            </div>
+            <div class="financas-item">
+                <span>Manutenção de Estádio:</span>
+                <span id="manutencaoDespesa">R$ 0</span>
+            </div>
+            <div class="financas-item">
+                <span>Transferências:</span>
+                <span id="transferenciasDespesa">R$ 0</span>
+            </div>
+        </div>
+
+        <div class="saldo-total">
+            Saldo Total: <span id="saldoAtual">R$ 40.000.000</span>
+        </div>
+    </div>
+
+    <script src="salvar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verifica se o objeto de finanças existe no localStorage, caso contrário, inicializa
+            if (!localStorage.getItem('financas')) {
+                localStorage.setItem('financas', JSON.stringify(inicializarFinancas()));
+            }
+
+            function atualizarExibicaoFinancas() {
+                const financas = JSON.parse(localStorage.getItem('financas'));
+                if (financas) {
+                    document.getElementById('saldoAtual').textContent = `R$ ${financas.saldo.toLocaleString('pt-BR')}`;
+                    document.getElementById('patrocinioReceita').textContent = `R$ ${financas.receitas.patrocinio.toLocaleString('pt-BR')}`;
+                    document.getElementById('ingressosReceita').textContent = `R$ ${financas.receitas.ingressos.toLocaleString('pt-BR')}`;
+                    document.getElementById('premiosReceita').textContent = `R$ ${financas.receitas.premios.toLocaleString('pt-BR')}`;
+                    document.getElementById('transferenciasReceita').textContent = `R$ ${financas.receitas.transferencias.toLocaleString('pt-BR')}`;
+                    document.getElementById('salariosDespesa').textContent = `R$ ${financas.despesas.salarios.toLocaleString('pt-BR')}`;
+                    document.getElementById('manutencaoDespesa').textContent = `R$ ${financas.despesas.manutencao.toLocaleString('pt-BR')}`;
+                    document.getElementById('transferenciasDespesa').textContent = `R$ ${financas.despesas.transferencias.toLocaleString('pt-BR')}`;
+                }
+            }
+            atualizarExibicaoFinancas();
+        });
+    </script>
+</body>
+</html>
+

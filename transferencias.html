@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado de Transferências - Treinador 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .finance-info {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .market-sections {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .squad-list, .transfer-list {
+            flex: 1;
+            min-width: 350px;
+            max-width: 45%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .player-item:last-child {
+            border-bottom: none;
+        }
+
+        .player-info {
+            text-align: left;
+        }
+
+        .player-info strong {
+            display: block;
+        }
+        
+        .player-info small {
+            color: #666;
+        }
+
+        .player-actions button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .sell-button {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .sell-button:hover {
+            background-color: #c0392b;
+        }
+
+        .buy-button {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .buy-button:hover {
+            background-color: #218838;
+        }
+        
+        .no-players {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+
+        .surprise-offer-box {
+            background-color: #f1c40f;
+            color: #333;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .surprise-offer-box p {
+            margin: 0 0 10px 0;
+        }
+
+        .surprise-offer-box .offer-actions button {
+            margin: 0 5px;
+        }
+
+        .back-button {
+            margin-top: 20px;
+            background-color: #3498db;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .alert-message {
+            margin-top: 15px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .success-message {
+            margin-top: 15px;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .buy-confirm-box, .sell-confirm-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+            text-align: center;
+        }
+
+        .buy-confirm-box button, .sell-confirm-box button {
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mercado de Transferências</h1>
+
+        <div class="finance-info">
+            <p>Seu Saldo: <strong id="saldoDisplay">R$ 0</strong></p>
+        </div>
+
+        <div id="surpriseOffer" class="surprise-offer-box">
+            <h3>Proposta Surpresa!</h3>
+            <p id="offerText"></p>
+            <div class="offer-actions">
+                <button id="acceptOfferBtn" class="buy-button">Aceitar</button>
+                <button id="rejectOfferBtn" class="sell-button">Rejeitar</button>
+            </div>
+        </div>
+
+        <div id="buyConfirmBox" class="buy-confirm-box">
+            <p id="buyConfirmText"></p>
+            <button id="buyConfirmYes" class="buy-button">Sim</button>
+            <button id="buyConfirmNo" class="sell-button">Não</button>
+        </div>
+
+        <div id="sellConfirmBox" class="sell-confirm-box">
+            <p id="sellConfirmText"></p>
+            <button id="sellConfirmYes" class="buy-button">Sim</button>
+            <button id="sellConfirmNo" class="sell-button">Não</button>
+        </div>
+
+        <div class="market-sections">
+            <div class="squad-list">
+                <h2>Seu Elenco</h2>
+                <div id="userSquadList"></div>
+            </div>
+
+            <div class="transfer-list">
+                <h2>Jogadores à Venda</h2>
+                <div id="availablePlayersList"></div>
+                <div id="buyMessage" class="alert-message"></div>
+                <div id="sellMessage" class="success-message"></div>
+            </div>
+        </div>
+        
+        <button class="back-button" onclick="window.location.href='game.html'">Voltar ao Jogo</button>
+    </div>
+    
+    <script src="salvar.js"></script>
+    <script>
+        // Dados dos 20 times da Série A
+        const squadsData = {
+            'Atlético-MG': { over: 88, players: [{ nome: 'Everson', posicao: 'Goleiro', idade: 35, valor: 16000000, over: 88 }, { nome: 'Guilherme Arana', posicao: 'Lateral Esquerdo', idade: 28, valor: 60000000, over: 90 }, { nome: 'Jemerson', posicao: 'Zagueiro', idade: 32, valor: 11000000, over: 86 }, { nome: 'Bruno Fuchs', posicao: 'Zagueiro', idade: 26, valor: 33000000, over: 87 }, { nome: 'Gustavo Scarpa', posicao: 'Meia', idade: 31, valor: 38000000, over: 89 }, { nome: 'Paulinho', posicao: 'Atacante', idade: 25, valor: 80000000, over: 91 }, { nome: 'Hulk', posicao: 'Atacante', idade: 39, valor: 16000000, over: 92 }, { nome: 'Igor Gomes', posicao: 'Meia', idade: 26, valor: 22000000, over: 85 }, { nome: 'Alan Kardec', posicao: 'Atacante', idade: 36, valor: 5500000, over: 82 }, { nome: 'Matías Zaracho', posicao: 'Meia', idade: 27, valor: 44000000, over: 88 }, { nome: 'Rubens', posicao: 'Lateral Esquerdo', idade: 23, valor: 20000000, over: 84 }, { nome: 'Otávio', posicao: 'Volante', idade: 31, valor: 27000000, over: 86 }, { nome: 'Alan Franco', posicao: 'Volante', idade: 27, valor: 22000000, over: 85 }, { nome: 'Pedrinho', posicao: 'Meia', idade: 27, valor: 11000000, over: 83 }] },
+            'Bahia': { over: 85, players: [{ nome: 'Marcos Felipe', posicao: 'Goleiro', idade: 29, valor: 16000000, over: 84 }, { nome: 'Gabriel Xavier', posicao: 'Zagueiro', idade: 24, valor: 11000000, over: 81 }, { nome: 'Cuesta', posicao: 'Zagueiro', idade: 36, valor: 5500000, over: 83 }, { nome: 'Santiago Arias', posicao: 'Lateral Direito', idade: 33, valor: 16000000, over: 85 }, { nome: 'Cauly', posicao: 'Meia', idade: 29, valor: 33000000, over: 88 }, { nome: 'Everton Ribeiro', posicao: 'Meia', idade: 36, valor: 8800000, over: 87 }, { nome: 'Ademir', posicao: 'Atacante', idade: 30, valor: 11000000, over: 84 }, { nome: 'Jean Lucas', posicao: 'Volante', idade: 27, valor: 25000000, over: 86 }, { nome: 'Thaciano', posicao: 'Meia', idade: 30, valor: 16000000, over: 85 }, { nome: 'Carlos De Pena', posicao: 'Meia', idade: 33, valor: 5500000, over: 82 }, { nome: 'Everaldo', posicao: 'Atacante', idade: 34, valor: 5500000, over: 80 }, { nome: 'Biel', posicao: 'Atacante', idade: 24, valor: 14000000, over: 82 }, { nome: 'Kanu', posicao: 'Zagueiro', idade: 28, valor: 8200000, over: 83 }, { nome: 'Juba', posicao: 'Lateral Esquerdo', idade: 26, valor: 8200000, over: 81 }] },
+            'Botafogo': { over: 86, players: [{ nome: 'John', posicao: 'Goleiro', idade: 29, valor: 11000000, over: 84 }, { nome: 'Lucas Halter', posicao: 'Zagueiro', idade: 29, valor: 11000000, over: 85 }, { nome: 'Tiquinho Soares', posicao: 'Atacante', idade: 34, valor: 16000000, over: 88 }, { nome: 'Júnior Santos', posicao: 'Atacante', idade: 30, valor: 16000000, over: 87 }, { nome: 'Luiz Henrique', posicao: 'Atacante', idade: 24, valor: 66000000, over: 89 }, { nome: 'Savarino', posicao: 'Atacante', idade: 28, valor: 27000000, over: 86 }, { nome: 'Danilo Barbosa', posicao: 'Volante', idade: 29, valor: 11000000, over: 84 }, { nome: 'Mateo Ponte', posicao: 'Lateral Direito', idade: 22, valor: 16000000, over: 83 }, { nome: 'Gregore', posicao: 'Volante', idade: 31, valor: 11000000, over: 82 }, { nome: 'Alexander Barboza', posicao: 'Zagueiro', idade: 30, valor: 8200000, over: 81 }, { nome: 'Damián Suárez', posicao: 'Lateral Direito', idade: 37, valor: 2700000, over: 80 }, { nome: 'Óscar Romero', posicao: 'Meia', idade: 33, valor: 6600000, over: 82 }, { nome: 'Jeffinho', posicao: 'Atacante', idade: 25, valor: 27000000, over: 86 }, { nome: 'Lucas Perri', posicao: 'Goleiro', idade: 27, valor: 19000000, over: 87 }] },
+            'Corinthians': { over: 86, players: [{ nome: 'Cássio', posicao: 'Goleiro', idade: 38, valor: 2700000, over: 88 }, { nome: 'Fagner', posicao: 'Lateral Direito', idade: 36, valor: 2700000, over: 87 }, { nome: 'Félix Torres', posicao: 'Zagueiro', idade: 28, valor: 16000000, over: 85 }, { nome: 'Cacá', posicao: 'Zagueiro', idade: 32, valor: 11000000, over: 84 }, { nome: 'Breno Bidon', posicao: 'Meia', idade: 20, valor: 22000000, over: 83 }, { nome: 'Rodrigo Garro', posicao: 'Meia', idade: 27, valor: 27000000, over: 86 }, { nome: 'Romero', posicao: 'Atacante', idade: 33, valor: 4400000, over: 83 }, { nome: 'Yuri Alberto', posicao: 'Atacante', idade: 24, valor: 55000000, over: 89 }, { nome: 'Wesley', posicao: 'Atacante', idade: 20, valor: 55000000, over: 88 }, { nome: 'Gustavo Henrique', posicao: 'Zagueiro', idade: 32, valor: 6600000, over: 82 }, { nome: 'Raniele', posicao: 'Volante', idade: 29, valor: 16000000, over: 84 }, { nome: 'Hugo', posicao: 'Lateral Esquerdo', idade: 28, valor: 5500000, over: 81 }, { nome: 'Pedro Raul', posicao: 'Atacante', idade: 28, valor: 22000000, over: 85 }, { nome: 'Igor Coronado', posicao: 'Meia', idade: 32, valor: 11000000, over: 84 }] },
+            'Cruzeiro': { over: 87, players: [{ nome: 'Gabriel Grando', posicao: 'Goleiro', idade: 25, valor: 11000000, over: 82 }, { nome: 'Zé Ivaldo', posicao: 'Zagueiro', idade: 27, valor: 11000000, over: 84 }, { nome: 'João Marcelo', posicao: 'Zagueiro', idade: 24, valor: 16000000, over: 83 }, { nome: 'William', posicao: 'Lateral Direito', idade: 30, valor: 11000000, over: 86 }, { nome: 'Matheus Pereira', posicao: 'Meia', idade: 29, valor: 66000000, over: 90 }, { nome: 'Lucas Silva', posicao: 'Volante', idade: 32, valor: 11000000, over: 85 }, { nome: 'Romero', posicao: 'Meia', idade: 34, valor: 4400000, over: 82 }, { nome: 'Arthur Gomes', posicao: 'Atacante', idade: 27, valor: 22000000, over: 86 }, { nome: 'Rafa Silva', posicao: 'Atacante', idade: 32, valor: 2700000, over: 81 }, { nome: 'Kaio Jorge', posicao: 'Atacante', idade: 23, valor: 22000000, over: 85 }, { nome: 'Cifuentes', posicao: 'Volante', idade: 26, valor: 19000000, over: 83 }, { nome: 'Gabriel Verón', posicao: 'Atacante', idade: 22, valor: 11000000, over: 84 }, { nome: 'Dinenno', posicao: 'Atacante', idade: 31, valor: 11000000, over: 83 }, { nome: 'Barreal', posicao: 'Atacante', idade: 24, valor: 22000000, over: 85 }] },
+            'Flamengo': { over: 90, players: [{ nome: 'Rossi', posicao: 'Goleiro', idade: 30, valor: 33000000, over: 88 }, { nome: 'Varela', posicao: 'Lateral Direito', idade: 31, valor: 16000000, over: 85 }, { nome: 'Léo Pereira', posicao: 'Zagueiro', idade: 29, valor: 33000000, over: 89 }, { nome: 'Fabrício Bruno', posicao: 'Zagueiro', idade: 29, valor: 22000000, over: 88 }, { nome: 'Gerson', posicao: 'Volante', idade: 28, valor: 44000000, over: 90 }, { nome: 'De La Cruz', posicao: 'Meia', idade: 28, valor: 82000000, over: 91 }, { nome: 'Arrascaeta', posicao: 'Meia', idade: 34, valor: 82000000, over: 92 }, { nome: 'Pedro', posicao: 'Atacante', idade: 28, valor: 93000000, over: 92 }, { nome: 'Bruno Henrique', posicao: 'Atacante', idade: 34, valor: 16000000, over: 88 }, { nome: 'Cebolinha', posicao: 'Atacante', idade: 29, valor: 38000000, over: 89 }, { nome: 'Luiz Araújo', posicao: 'Atacante', idade: 28, valor: 38000000, over: 87 }, { nome: 'Allan', posicao: 'Volante', idade: 28, valor: 16000000, over: 85 }, { nome: 'Ayrton Lucas', posicao: 'Lateral Esquerdo', idade: 28, valor: 33000000, over: 88 }, { nome: 'Léo Ortiz', posicao: 'Zagueiro', idade: 28, valor: 27000000, over: 87 }] },
+            'Fluminense': { over: 88, players: [{ nome: 'Fábio', posicao: 'Goleiro', idade: 45, valor: 1600000, over: 87 }, { nome: 'Samuel Xavier', posicao: 'Lateral Direito', idade: 35, valor: 4400000, over: 84 }, { nome: 'Felipe Melo', posicao: 'Zagueiro', idade: 42, valor: 1600000, over: 82 }, { nome: 'Manoel', posicao: 'Zagueiro', idade: 35, valor: 5500000, over: 83 }, { nome: 'André', posicao: 'Volante', idade: 24, valor: 126000000, over: 90 }, { nome: 'Ganso', posicao: 'Meia', idade: 35, valor: 5500000, over: 86 }, { nome: 'Jhon Arias', posicao: 'Atacante', idade: 28, valor: 66000000, over: 89 }, { nome: 'Cano', posicao: 'Atacante', idade: 37, valor: 11000000, over: 88 }, { nome: 'Keno', posicao: 'Atacante', idade: 36, valor: 5500000, over: 85 }, { nome: 'Marcelo', posicao: 'Lateral Esquerdo', idade: 37, valor: 5500000, over: 87 }, { nome: 'Martinelli', posicao: 'Volante', idade: 24, valor: 27000000, over: 85 }, { nome: 'Marquinhos', posicao: 'Atacante', idade: 22, valor: 27000000, over: 86 }, { nome: 'Douglas Costa', posicao: 'Atacante', idade: 34, valor: 2700000, over: 83 }, { nome: 'Renato Augusto', posicao: 'Meia', idade: 37, valor: 5500000, over: 84 }] },
+            'Fortaleza': { over: 86, players: [{ nome: 'João Ricardo', posicao: 'Goleiro', idade: 36, valor: 2200000, over: 82 }, { nome: 'Brítez', posicao: 'Zagueiro', idade: 32, valor: 5500000, over: 84 }, { nome: 'Tinga', posicao: 'Lateral Direito', idade: 31, valor: 8200000, over: 85 }, { nome: 'Pochettino', posicao: 'Meia', idade: 30, valor: 11000000, over: 86 }, { nome: 'Moisés', posicao: 'Atacante', idade: 28, valor: 16000000, over: 87 }, { nome: 'Lucero', posicao: 'Atacante', idade: 33, valor: 11000000, over: 86 }, { nome: 'Yago Pikachu', posicao: 'Meia', idade: 33, valor: 6600000, over: 85 }, { nome: 'Hércules', posicao: 'Volante', idade: 24, valor: 2200000, over: 80 }, { nome: 'Bruno Pacheco', posicao: 'Lateral Esquerdo', idade: 33, valor: 5500000, over: 83 }, { nome: 'Felipe Jonatan', posicao: 'Lateral Esquerdo', idade: 27, valor: 12000000, over: 88 }, { nome: 'Titi', posicao: 'Zagueiro', idade: 37, valor: 1100000, over: 82 }, { nome: 'Pedro Augusto', posicao: 'Volante', idade: 28, valor: 5500000, over: 81 }, { nome: 'Marinho', posicao: 'Atacante', idade: 35, valor: 3800000, over: 84 }, { nome: 'Zé Welison', posicao: 'Volante', idade: 30, valor: 6600000, over: 83 }] },
+            'Grêmio': { over: 87, players: [{ nome: 'Marchesín', posicao: 'Goleiro', idade: 37, valor: 2700000, over: 86 }, { nome: 'Rodrigo Ely', posicao: 'Zagueiro', idade: 31, valor: 5500000, over: 84 }, { nome: 'Kannemann', posicao: 'Zagueiro', idade: 34, valor: 11000000, over: 88 }, { nome: 'Geromel', posicao: 'Zagueiro', idade: 40, valor: 2700000, over: 87 }, { nome: 'Villasanti', posicao: 'Volante', idade: 28, valor: 38000000, over: 88 }, { nome: 'Cristaldo', posicao: 'Meia', idade: 28, valor: 19000000, over: 87 }, { nome: 'Pepê', posicao: 'Volante', idade: 27, valor: 11000000, over: 85 }, { nome: 'Soteldo', posicao: 'Atacante', idade: 28, valor: 27000000, over: 89 }, { nome: 'Diego Costa', posicao: 'Atacante', idade: 36, valor: 2700000, over: 86 }, { nome: 'Pavón', posicao: 'Atacante', idade: 29, valor: 22000000, over: 87 }, { nome: 'João Pedro', posicao: 'Lateral Direito', idade: 28, valor: 5500000, over: 83 }, { nome: 'Dodi', posicao: 'Volante', idade: 28, valor: 6600000, over: 84 }, { nome: 'Edenílson', posicao: 'Volante', idade: 35, valor: 4400000, over: 85 }, { nome: 'Everton Galdino', posicao: 'Atacante', idade: 28, valor: 11000000, over: 84 }] },
+            'Internacional': { over: 88, players: [{ nome: 'Rochet', posicao: 'Goleiro', idade: 32, valor: 16000000, over: 87 }, { nome: 'Vitão', posicao: 'Zagueiro', idade: 25, valor: 33000000, over: 88 }, { nome: 'Gabriel Mercado', posicao: 'Zagueiro', idade: 38, valor: 2200000, over: 83 }, { nome: 'Renê', posicao: 'Lateral Esquerdo', idade: 33, valor: 4900000, over: 85 }, { nome: 'Mauricio', posicao: 'Meia', idade: 24, valor: 49000000, over: 89 }, { nome: 'Alan Patrick', posicao: 'Meia', idade: 34, valor: 11000000, over: 90 }, { nome: 'Wanderson', posicao: 'Atacante', idade: 31, valor: 16000000, over: 87 }, { nome: 'Valencia', posicao: 'Atacante', idade: 35, valor: 11000000, over: 88 }, { nome: 'Bruno Henrique', posicao: 'Volante', idade: 35, valor: 4900000, over: 84 }, { nome: 'Bruno Gomes', posicao: 'Volante', idade: 24, valor: 11000000, over: 82 }, { nome: 'Bustos', posicao: 'Lateral Direito', idade: 29, valor: 22000000, over: 86 }, { nome: 'Borré', posicao: 'Atacante', idade: 29, valor: 55000000, over: 90 }, { nome: 'Fernando', posicao: 'Volante', idade: 38, valor: 1600000, over: 81 }, { nome: 'Thiago Maia', posicao: 'Volante', idade: 28, valor: 22000000, over: 85 }] },
+            'Juventude': { over: 80, players: [{ nome: 'Gabriel Vasconcellos', posicao: 'Goleiro', idade: 32, valor: 5500000, over: 82 }, { nome: 'Danilo Boza', posicao: 'Zagueiro', idade: 29, valor: 3800000, over: 80 }, { nome: 'Rodrigo Sam', posicao: 'Zagueiro', idade: 28, valor: 2200000, over: 78 }, { nome: 'João Lucas', posicao: 'Lateral Esquerdo', idade: 27, valor: 2200000, over: 79 }, { nome: 'Jadson', posicao: 'Volante', idade: 31, valor: 2700000, over: 81 }, { nome: 'Mandaca', posicao: 'Volante', idade: 21, valor: 3800000, over: 79 }, { nome: 'Nenê', posicao: 'Meia', idade: 44, valor: 550000, over: 83 }, { nome: 'Marcelinho', posicao: 'Atacante', idade: 26, valor: 3300000, over: 81 }, { nome: 'Lucas Barbosa', posicao: 'Atacante', idade: 24, valor: 5500000, over: 82 }, { nome: 'Erik Farias', posicao: 'Atacante', idade: 25, valor: 3800000, over: 80 }, { nome: 'Kleiton', posicao: 'Meia', idade: 22, valor: 3300000, over: 78 }, { nome: 'Gabriel Taliari', posicao: 'Atacante', idade: 28, valor: 1100000, over: 77 }, { nome: 'João Pedro', posicao: 'Lateral Direito', idade: 22, valor: 1600000, over: 77 }, { nome: 'Zé Marcos', posicao: 'Zagueiro', idade: 27, valor: 1100000, over: 79 }] },
+            'Palmeiras': { over: 90, players: [{ nome: 'Weverton', posicao: 'Goleiro', idade: 37, valor: 22000000, over: 89 }, { nome: 'Murilo', posicao: 'Zagueiro', idade: 28, valor: 33000000, over: 88 }, { nome: 'Piquerez', posicao: 'Lateral Esquerdo', idade: 26, valor: 38000000, over: 89 }, { nome: 'Richard Ríos', posicao: 'Volante', idade: 25, valor: 22000000, over: 87 }, { nome: 'Zé Rafael', posicao: 'Volante', idade: 32, valor: 27000000, over: 88 }, { nome: 'Raphael Veiga', posicao: 'Meia', idade: 30, valor: 60000000, over: 91 }, { nome: 'Dudu', posicao: 'Atacante', idade: 33, valor: 11000000, over: 88 }, { nome: 'Rony', posicao: 'Atacante', idade: 30, valor: 27000000, over: 87 }, { nome: 'Endrick', posicao: 'Atacante', idade: 19, valor: 275000000, over: 92 }, { nome: 'Flaco López', posicao: 'Atacante', idade: 24, valor: 27000000, over: 86 }, { nome: 'Estêvão', posicao: 'Atacante', idade: 18, valor: 165000000, over: 90 }, { nome: 'Mayke', posicao: 'Lateral Direito', idade: 32, valor: 16000000, over: 86 }, { nome: 'Gustavo Gómez', posicao: 'Zagueiro', idade: 32, valor: 44000000, over: 91 }, { nome: 'Luan', posicao: 'Zagueiro', idade: 32, valor: 27000000, over: 87 }] },
+            'Bragantino': { over: 87, players: [{ nome: 'Cleiton', posicao: 'Goleiro', idade: 28, valor: 22000000, over: 85 }, { nome: 'Léo Ortiz', posicao: 'Zagueiro', idade: 28, valor: 27000000, over: 87 }, { nome: 'Luan Cândido', posicao: 'Lateral Esquerdo', idade: 24, valor: 38000000, over: 88 }, { nome: 'Juninho Capixaba', posicao: 'Lateral Esquerdo', idade: 27, valor: 16000000, over: 85 }, { nome: 'Matheus Fernandes', posicao: 'Volante', idade: 27, valor: 16000000, over: 84 }, { nome: 'Eric Ramires', posicao: 'Meia', idade: 25, valor: 16000000, over: 85 }, { nome: 'Helinho', posicao: 'Atacante', idade: 25, valor: 27000000, over: 87 }, { nome: 'Vitinho', posicao: 'Atacante', idade: 26, valor: 38000000, over: 88 }, { nome: 'Eduardo Sasha', posicao: 'Atacante', idade: 33, valor: 8200000, over: 86 }, { nome: 'Lucas Evangelista', posicao: 'Meia', idade: 30, valor: 22000000, over: 86 }, { nome: 'Bruninho', posicao: 'Meia', idade: 22, valor: 16000000, over: 83 }, { nome: 'Thiago Borbas', posicao: 'Atacante', idade: 22, valor: 27000000, over: 87 }, { nome: 'Nathan Mendes', posicao: 'Lateral Direito', idade: 22, valor: 14000000, over: 83 }, { nome: 'Henry Mosquera', posicao: 'Atacante', idade: 24, valor: 11000000, over: 84 }] },
+            'São Paulo': { over: 87, players: [{ nome: 'Rafael', posicao: 'Goleiro', idade: 35, valor: 11000000, over: 86 }, { nome: 'Arboleda', posicao: 'Zagueiro', idade: 34, valor: 16000000, over: 88 }, { nome: 'Diego Costa', posicao: 'Zagueiro', idade: 25, valor: 22000000, over: 87 }, { nome: 'Welington', posicao: 'Lateral Esquerdo', idade: 24, valor: 27000000, over: 86 }, { nome: 'Alisson', posicao: 'Volante', idade: 32, valor: 11000000, over: 85 }, { nome: 'Pablo Maia', posicao: 'Volante', idade: 23, valor: 38000000, over: 89 }, { nome: 'Lucas Moura', posicao: 'Atacante', idade: 32, valor: 22000000, over: 88 }, { nome: 'Calleri', posicao: 'Atacante', idade: 31, valor: 33000000, over: 89 }, { nome: 'Luciano', posicao: 'Atacante', idade: 32, valor: 22000000, over: 87 }, { nome: 'Nestor', posicao: 'Meia', idade: 25, valor: 27000000, over: 86 }, { nome: 'Ferreirinha', posicao: 'Atacante', idade: 27, valor: 19000000, over: 85 }, { nome: 'Igor Vinícius', posicao: 'Lateral Direito', idade: 28, valor: 11000000, over: 84 }, { nome: 'Luiz Gustavo', posicao: 'Volante', idade: 38, valor: 4400000, over: 83 }, { nome: 'Erick', posicao: 'Atacante', idade: 27, valor: 11000000, over: 82 }] },
+            'Vasco': { over: 84, players: [{ nome: 'Léo Jardim', posicao: 'Goleiro', idade: 29, valor: 16000000, over: 85 }, { nome: 'Gary Medel', posicao: 'Zagueiro', idade: 37, valor: 5500000, over: 84 }, { nome: 'Léo', posicao: 'Zagueiro', idade: 29, valor: 11000000, over: 83 }, { nome: 'Victor Luis', posicao: 'Lateral Esquerdo', idade: 32, valor: 2700000, over: 81 }, { nome: 'Lucas Piton', posicao: 'Lateral Esquerdo', idade: 24, valor: 27000000, over: 87 }, { nome: 'Praxedes', posicao: 'Meia', idade: 24, valor: 11000000, over: 83 }, { nome: 'Payet', posicao: 'Meia', idade: 37, valor: 8800000, over: 88 }, { nome: 'Vegetti', posicao: 'Atacante', idade: 36, valor: 8200000, over: 86 }, { nome: 'David', posicao: 'Atacante', idade: 29, valor: 8200000, over: 84 }, { nome: 'Adson', posicao: 'Meia', idade: 25, valor: 11000000, over: 82 }, { nome: 'Galdames', posicao: 'Volante', idade: 27, valor: 11000000, over: 83 }, { nome: 'Rossi', posicao: 'Atacante', idade: 32, valor: 5500000, over: 80 }, { nome: 'Paulo Henrique', posicao: 'Lateral Direito', idade: 28, valor: 8200000, over: 81 }, { nome: 'Hugo Moura', posicao: 'Volante', idade: 27, valor: 11000000, over: 82 }] },
+            'Vitória': { over: 81, players: [{ nome: 'Lucas Arcanjo', posicao: 'Goleiro', idade: 26, valor: 4400000, over: 80 }, { nome: 'Wagner Leonardo', posicao: 'Zagueiro', idade: 26, valor: 5500000, over: 81 }, { nome: 'Zeca', posicao: 'Lateral Direito', idade: 30, valor: 5500000, over: 82 }, { nome: 'Patric Calmon', posicao: 'Lateral Esquerdo', idade: 32, valor: 3300000, over: 78 }, { nome: 'Willian Oliveira', posicao: 'Volante', idade: 31, valor: 3300000, over: 79 }, { nome: 'Luan Santos', posicao: 'Meia', idade: 26, valor: 3800000, over: 80 }, { nome: 'Matheusinho', posicao: 'Meia', idade: 27, valor: 5500000, over: 83 }, { nome: 'Osvaldo', posicao: 'Atacante', idade: 38, valor: 550000, over: 78 }, { nome: 'Alerrandro', posicao: 'Atacante', idade: 25, valor: 11000000, over: 85 }, { nome: 'Jean Mota', posicao: 'Meia', idade: 31, valor: 5500000, over: 81 }, { nome: 'Everaldo', posicao: 'Atacante', idade: 30, valor: 3800000, over: 82 }, { nome: 'Caio Dantas', posicao: 'Atacante', idade: 32, valor: 2700000, over: 80 }, { nome: 'Dudu', posicao: 'Volante', idade: 26, valor: 2700000, over: 79 }, { nome: 'Rodrigo Andrade', posicao: 'Volante', idade: 28, valor: 1600000, over: 77 }] },
+            'Santos': { over: 85, players: [{ nome: 'João Paulo', posicao: 'Goleiro', idade: 29, valor: 11000000, over: 85 }, { nome: 'Joaquim', posicao: 'Zagueiro', idade: 27, valor: 27000000, over: 86 }, { nome: 'Gil', posicao: 'Zagueiro', idade: 38, valor: 2700000, over: 83 }, { nome: 'Hayner', posicao: 'Lateral-Direito', idade: 29, valor: 5500000, over: 82 }, { nome: 'Dodô', posicao: 'Lateral-Esquerdo', idade: 33, valor: 5500000, over: 81 }, { nome: 'João Schmidt', posicao: 'Volante', idade: 32, valor: 8200000, over: 84 }, { nome: 'Giuliano', posicao: 'Meia', idade: 35, valor: 5500000, over: 86 }, { nome: 'Cazares', posicao: 'Meia', idade: 33, valor: 5500000, over: 83 }, { nome: 'Otero', posicao: 'Meia', idade: 30, valor: 5500000, over: 82 }, { nome: 'Pedrinho', posicao: 'Atacante', idade: 26, valor: 11000000, over: 84 }, { nome: 'Julio Furch', posicao: 'Atacante', idade: 34, valor: 16000000, over: 87 }, { nome: 'Guilherme', posicao: 'Atacante', idade: 30, valor: 11000000, over: 85 }, { nome: 'Alfredo Morelos', posicao: 'Atacante', idade: 28, valor: 16000000, over: 86 }, { nome: 'Patati', posicao: 'Atacante', idade: 21, valor: 8200000, over: 80 }] },
+            'Mirassol': { over: 82, players: [{ nome: 'Alex Muralha', posicao: 'Goleiro', idade: 35, valor: 900000, over: 82 }, { nome: 'Walter', posicao: 'Goleiro', idade: 37, valor: 1000000, over: 85 }, { nome: 'Luiz Otávio', posicao: 'Zagueiro', idade: 32, valor: 3800000, over: 84 }, { nome: 'Jemmes', posicao: 'Zagueiro', idade: 25, valor: 2200000, over: 80 }, { nome: 'Reinaldo', posicao: 'Lateral Esquerdo', idade: 35, valor: 2200000, over: 86 }, { nome: 'Felipe Jonatan', posicao: 'Lateral Esquerdo', idade: 27, valor: 12000000, over: 88 }, { nome: 'Daniel Borges', posicao: 'Lateral Direito', idade: 32, valor: 1900000, over: 83 }, { nome: 'Yago Felipe', posicao: 'Volante', idade: 30, valor: 11000000, over: 87 }, { nome: 'Roni', posicao: 'Volante', idade: 26, valor: 6500000, over: 81 }, { nome: 'Neto Moura', posicao: 'Meia', idade: 29, valor: 4900000, over: 84 }, { nome: 'Danielzinho', posicao: 'Meia', idade: 30, valor: 4900000, over: 83 }, { nome: 'Alesson', posicao: 'Atacante', idade: 26, valor: 3800000, over: 85 }, { nome: 'Negueba', posicao: 'Atacante', idade: 25, valor: 4900000, over: 82 }, { nome: 'Edson Carioca', posicao: 'Atacante', idade: 28, valor: 4300000, over: 81 }] },
+            'Sport': { over: 80, players: [{ nome: 'Caíque França', posicao: 'Goleiro', idade: 29, valor: 2700000, over: 80 }, { nome: 'Rafael Thyere', posicao: 'Zagueiro', idade: 32, valor: 4400000, over: 81 }, { nome: 'Felipinho', posicao: 'Zagueiro', idade: 24, valor: 3800000, over: 78 }, { nome: 'Rosales', posicao: 'Lateral Direito', idade: 36, valor: 550000, over: 77 }, { nome: 'Lucas Lima', posicao: 'Meia', idade: 35, valor: 1100000, over: 80 }, { nome: 'Alan Ruiz', posicao: 'Meia', idade: 31, valor: 3300000, over: 82 }, { nome: 'Chrystian Barletta', posicao: 'Atacante', idade: 23, valor: 1600000, over: 79 }, { nome: 'Gustavo Coutinho', posicao: 'Atacante', idade: 26, valor: 4400000, over: 83 }, { nome: 'Zé Roberto', posicao: 'Atacante', idade: 32, valor: 1600000, over: 78 }, { nome: 'Roberto Rosales', posicao: 'Lateral Direito', idade: 36, valor: 550000, over: 77 }, { nome: 'Pedro Vilhena', posicao: 'Meia', idade: 22, valor: 1100000, over: 77 }, { nome: 'Christian', posicao: 'Meia', idade: 23, valor: 1100000, over: 77 }, { nome: 'Fabricio Daniel', posicao: 'Atacante', idade: 28, valor: 1100000, over: 78 }] }
+        };
+
+        // Converte os valores para números
+        for (const team in squadsData) {
+            squadsData[team].players.forEach(player => {
+                const valueString = player.valor;
+                if (typeof valueString === 'string') {
+                    player.valor = parseFloat(valueString.replace(/[^0-9,-]+/g, '').replace(',', '.'));
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectedTeam = localStorage.getItem('selectedTeam');
+            if (!selectedTeam) {
+                console.error('Time não selecionado. Voltando para a tela inicial.');
+                window.location.href = 'game.html';
+                return;
+            }
+
+            let financas = JSON.parse(localStorage.getItem('financas'));
+            let userSquad = JSON.parse(localStorage.getItem(`customSquad_${selectedTeam}`));
+            
+            if (!userSquad) {
+                userSquad = squadsData[selectedTeam].players;
+            }
+
+            const saldoDisplay = document.getElementById('saldoDisplay');
+            const userSquadList = document.getElementById('userSquadList');
+            const availablePlayersList = document.getElementById('availablePlayersList');
+            const surpriseOfferBox = document.getElementById('surpriseOffer');
+            const offerText = document.getElementById('offerText');
+            const buyConfirmBox = document.getElementById('buyConfirmBox');
+            const sellConfirmBox = document.getElementById('sellConfirmBox');
+            const buyConfirmText = document.getElementById('buyConfirmText');
+            const sellConfirmText = document.getElementById('sellConfirmText');
+            const buyMessage = document.getElementById('buyMessage');
+            const sellMessage = document.getElementById('sellMessage');
+            
+            function formatCurrency(value) {
+                return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            }
+
+            function updateUI() {
+                financas = JSON.parse(localStorage.getItem('financas'));
+                userSquad = JSON.parse(localStorage.getItem(`customSquad_${selectedTeam}`));
+                if (!userSquad) {
+                    userSquad = squadsData[selectedTeam].players;
+                }
+                
+                saldoDisplay.textContent = formatCurrency(financas.saldo);
+                renderUserSquad();
+                renderAvailablePlayers();
+            }
+
+            function renderUserSquad() {
+                userSquadList.innerHTML = '';
+                if (userSquad.length === 0) {
+                    userSquadList.innerHTML = '<p class="no-players">Seu elenco está vazio.</p>';
+                    return;
+                }
+                userSquad.forEach(player => {
+                    const playerItem = document.createElement('div');
+                    playerItem.className = 'player-item';
+                    playerItem.innerHTML = `
+                        <div class="player-info">
+                            <strong>${player.nome}</strong>
+                            <small>${player.posicao} - OVER: ${player.over}</small>
+                        </div>
+                        <div class="player-actions">
+                            <button class="sell-button">Vender</button>
+                        </div>
+                    `;
+                    playerItem.querySelector('.sell-button').onclick = () => {
+                        handleSellPlayer(player);
+                    };
+                    userSquadList.appendChild(playerItem);
+                });
+            }
+
+            function renderAvailablePlayers() {
+                availablePlayersList.innerHTML = '';
+                const allOtherPlayers = [];
+                for (const team in squadsData) {
+                    if (team !== selectedTeam) {
+                        allOtherPlayers.push(...squadsData[team].players.map(player => ({ ...player, team: team })));
+                    }
+                }
+
+                const playersForSale = allOtherPlayers.sort(() => 0.5 - Math.random()).slice(0, 10);
+                
+                if (playersForSale.length === 0) {
+                    availablePlayersList.innerHTML = '<p class="no-players">Não há jogadores disponíveis no momento.</p>';
+                    return;
+                }
+
+                playersForSale.forEach(player => {
+                    const playerItem = document.createElement('div');
+                    playerItem.className = 'player-item';
+                    playerItem.innerHTML = `
+                        <div class="player-info">
+                            <strong>${player.nome}</strong>
+                            <small>${player.posicao} - ${player.team}</small>
+                            <small>Valor: ${formatCurrency(player.valor)}</small>
+                        </div>
+                        <div class="player-actions">
+                            <button class="buy-button">Comprar</button>
+                        </div>
+                    `;
+                    playerItem.querySelector('.buy-button').onclick = () => {
+                        handleBuyPlayer(player);
+                    };
+                    availablePlayersList.appendChild(playerItem);
+                });
+            }
+
+            function handleBuyPlayer(player) {
+                if (financas.saldo >= player.valor) {
+                    buyConfirmText.textContent = `Você tem certeza que quer comprar ${player.nome} por ${formatCurrency(player.valor)}?`;
+                    buyConfirmBox.style.display = 'block';
+
+                    document.getElementById('buyConfirmYes').onclick = () => {
+                        adicionarDespesaTransferencia(player.valor);
+                        userSquad.push(player);
+                        localStorage.setItem(`customSquad_${selectedTeam}`, JSON.stringify(userSquad));
+                        buyMessage.textContent = '';
+                        sellMessage.textContent = `${player.nome} foi comprado com sucesso!`;
+                        buyConfirmBox.style.display = 'none';
+                        updateUI();
+                    };
+
+                    document.getElementById('buyConfirmNo').onclick = () => {
+                        buyConfirmBox.style.display = 'none';
+                    };
+
+                } else {
+                    buyMessage.textContent = 'Saldo insuficiente para esta compra.';
+                    sellMessage.textContent = '';
+                }
+            }
+
+            function handleSellPlayer(player) {
+                const offer = Math.floor(player.valor * (0.8 + Math.random() * 0.4));
+                sellConfirmText.textContent = `Você tem certeza que quer vender ${player.nome} por ${formatCurrency(offer)}?`;
+                sellConfirmBox.style.display = 'block';
+                
+                document.getElementById('sellConfirmYes').onclick = () => {
+                    adicionarReceitaTransferencia(offer);
+                    const playerIndex = userSquad.findIndex(p => p.nome === player.nome);
+                    userSquad.splice(playerIndex, 1);
+                    localStorage.setItem(`customSquad_${selectedTeam}`, JSON.stringify(userSquad));
+                    sellMessage.textContent = `${player.nome} foi vendido com sucesso!`;
+                    buyMessage.textContent = '';
+                    sellConfirmBox.style.display = 'none';
+                    updateUI();
+                };
+
+                document.getElementById('sellConfirmNo').onclick = () => {
+                    sellConfirmBox.style.display = 'none';
+                };
+            }
+
+            function generateSurpriseOffer() {
+                if (Math.random() > 0.8 && userSquad.length > 0) {
+                    const playerToSell = userSquad[Math.floor(Math.random() * userSquad.length)];
+                    const otherTeams = Object.keys(squadsData).filter(team => team !== selectedTeam);
+                    const buyingTeam = otherTeams[Math.floor(Math.random() * otherTeams.length)];
+                    const offerAmount = Math.floor(playerToSell.valor * (1.1 + Math.random() * 0.2));
+                    
+                    offerText.textContent = `O ${buyingTeam} está interessado em ${playerToSell.nome} e oferece ${formatCurrency(offerAmount)}.`;
+                    surpriseOfferBox.style.display = 'block';
+
+                    document.getElementById('acceptOfferBtn').onclick = () => {
+                        adicionarReceitaTransferencia(offerAmount);
+                        const playerIndex = userSquad.findIndex(p => p.nome === playerToSell.nome);
+                        userSquad.splice(playerIndex, 1);
+                        localStorage.setItem(`customSquad_${selectedTeam}`, JSON.stringify(userSquad));
+                        sellMessage.textContent = `Você vendeu ${playerToSell.nome} para o ${buyingTeam}!`;
+                        buyMessage.textContent = '';
+                        surpriseOfferBox.style.display = 'none';
+                        updateUI();
+                    };
+
+                    document.getElementById('rejectOfferBtn').onclick = () => {
+                        buyMessage.textContent = `Você rejeitou a proposta por ${playerToSell.nome}.`;
+                        sellMessage.textContent = '';
+                        surpriseOfferBox.style.display = 'none';
+                    };
+                }
+            }
+            
+            updateUI();
+            generateSurpriseOffer();
+        });
+    </script>
+</body>
+</html>
+
